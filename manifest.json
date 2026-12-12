@@ -1,0 +1,9 @@
+{
+  "name": "Tick and Touch",
+  "short_name": "Tick & Touch",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0b1220",
+  "description": "Mobile and watch repair booking and shop manager"
+}

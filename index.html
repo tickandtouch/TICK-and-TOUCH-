@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><meta name="description" content="Tick and Touch - Mobile and watch repair, accessories and shop management">
+<link rel="manifest" href="manifest.json">
+<title>Tick and Touch</title>
+<style>
+:root{--bg:#f4f7fb;--ink:#152238;--muted:#64748b;--blue:#1769e0;--navy:#0b1220;--line:#e5eaf1;--white:#fff;--green:#138a58}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#0b1220,#173b70);color:white;padding:22px 18px 18px}
+.wrap{max-width:1050px;margin:auto} .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:850;font-size:22px;letter-spacing:.2px}.tag{color:#c9d8f0;font-size:12px;margin-top:3px}
+.pill{border:1px solid #54709b;border-radius:999px;padding:7px 11px;font-size:12px;color:#e8f1ff}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0 0}
+nav button,.btn{border:0;border-radius:10px;padding:10px 13px;background:#e8eef8;color:#17365f;font-weight:700;cursor:pointer;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--blue);color:white}
+main{max-width:1050px;margin:20px auto;padding:0 15px 35px}
+.hero{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:center}
+h1{font-size:28px;margin:0 0 8px}h2{font-size:19px;margin:0 0 14px}p{color:var(--muted);line-height:1.5;margin:6px 0 14px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{display:inline-block;text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f2f6fc;border-radius:13px;padding:14px}.stat b{font-size:20px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:16px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.ico{font-size:25px}.card h3{font-size:15px;margin:8px 0 5px}.card p{font-size:13px;margin:0}
+.section{margin-top:22px}.hidden{display:none!important}
+form{display:grid;gap:11px}label{font-size:13px;font-weight:700;color:#334155}input,select,textarea{width:100%;margin-top:5px;padding:11px 12px;border:1px solid #d7dfeb;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:75px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.rowhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.notice{background:#fff7e6;border:1px solid #f3dfae;border-radius:12px;padding:12px;font-size:12px;color:#72551b;margin-top:15px}
+.small{font-size:12px;color:var(--muted)}.danger{background:#fff0f0;color:#a12b2b}.success{color:var(--green);font-weight:700}
+footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}h1{font-size:24px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.pill{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div><div class="brand">TICK AND TOUCH</div><div class="tag">Mobile Repairing • Watch Repairing • Accessories</div></div><div class="pill">MODERN SERVICE HUB</div></div>
+ <nav>
+  <button class="active" data-tab="home">Home</button><button data-tab="booking">Book Repair</button><button data-tab="shop">Shop</button><button data-tab="admin">Shop Manager</button>
+ </nav>
+</div></header>
+<main>
+<section id="home">
+ <div class="hero">
+  <div><div class="small success">WELCOME TO TICK AND TOUCH</div><h1>Repair. Refresh. Reconnect.</h1>
+   <p>Mobile aur watch repairing, accessories aur customer service — sab ek jagah.</p>
+   <div class="actions"><button class="btn primary" onclick="showTab('booking')">Book a Repair</button><a class="btn" href="tel:8707678227">Call Shop</a><a class="btn" target="_blank" href="https://wa.me/918707678227">WhatsApp</a></div>
+  </div>
+  <div class="stats"><div class="stat"><b>Mobile</b><span>Repair & accessories</span></div><div class="stat"><b>Watches</b><span>Repair & new watches</span></div><div class="stat"><b>Support</b><span>Call / WhatsApp</span></div></div>
+ </div>
+ <div class="section"><h2>Our Services</h2><div class="grid">
+  <div class="card"><div class="ico">📱</div><h3>Mobile Repairing</h3><p>Display, body, mic, speaker, charging and other repair enquiries.</p></div>
+  <div class="card"><div class="ico">⌚</div><h3>Watch Repairing</h3><p>Watch servicing, cell replacement and repair enquiries.</p></div>
+  <div class="card"><div class="ico">🎧</div><h3>Accessories</h3><p>Mobile accessories, audio products and daily-use essentials.</p></div>
+ </div></div>
+ <div class="notice">Shop details: Mohan Road, Buddheswar, Lucknow • Phone: 8707678227. Please confirm service availability and price with the shop.</div>
+</section>
+
+<section id="booking" class="hidden">
+ <div class="card"><h2>Book a Repair / Enquiry</h2><p>Details bharo. WhatsApp par message ready ho jayega.</p>
+ <form id="bookingForm">
+  <div class="two"><label>Your name<input id="custName" required placeholder="Name"></label><label>Mobile number<input id="custPhone" required inputmode="tel" placeholder="10-digit number"></label></div>
+  <div class="two"><label>Service<select id="service"><option>Mobile repairing</option><option>Watch repairing</option><option>Accessories enquiry</option><option>New watch enquiry</option></select></label><label>Device / model<input id="device" placeholder="e.g. Redmi Note 12"></label></div>
+  <label>Problem / requirement<textarea id="problem" placeholder="Display broken, battery issue, watch cell..."></textarea></label>
+  <button class="btn primary" type="submit">Send Booking on WhatsApp</button>
+ </form></div>
+</section>
+
+<section id="shop" class="hidden">
+ <div class="rowhead"><h2>Products & Enquiries</h2><span class="small">Catalogue demo</span></div>
+ <div class="grid">
+  <div class="card"><div class="ico">🔌</div><h3>Chargers & Cables</h3><p>Ask for available models and prices.</p><a class="btn" href="https://wa.me/918707678227?text=Hi%20Tick%20and%20Touch%2C%20charger%20and%20cable%20availability%20batayein." target="_blank">Enquire</a></div>
+  <div class="card"><div class="ico">🎧</div><h3>Earphones & Buds</h3><p>Check current stock and offers.</p><a class="btn" href="https://wa.me/918707678227?text=Hi%2C%20earphones%20and%20buds%20ke%20options%20batayein." target="_blank">Enquire</a></div>
+  <div class="card"><div class="ico">⌚</div><h3>Watches</h3><p>New watches and watch accessories.</p><a class="btn" href="https://wa.me/918707678227?text=Hi%2C%20watches%20ki%20collection%20aur%20price%20batayein." target="_blank">Enquire</a></div>
+ </div>
+</section>
+
+<section id="admin" class="hidden">
+ <div class="rowhead"><h2>Shop Manager</h2><span class="small">This device only</span></div>
+ <div class="notice">Demo manager: entries isi browser/device mein save hoti hain. Abhi cloud sync, login aur multi-device access nahi hai. Backup ke liye Export use karein.</div>
+ <div class="grid">
+  <div class="card"><h3>➕ Add Sale</h3><form id="saleForm"><label>Item / service<input id="saleName" required placeholder="Display replacement"></label><div class="two"><label>Sale ₹<input id="saleAmount" type="number" min="0" required></label><label>Cost ₹<input id="saleCost" type="number" min="0" value="0" required></label></div><button class="btn primary">Save Sale</button></form></div>
+  <div class="card"><h3>📦 Add Stock</h3><form id="stockForm"><label>Product<input id="stockName" required placeholder="USB cable"></label><div class="two"><label>Quantity<input id="stockQty" type="number" min="1" required></label><label>Purchase total ₹<input id="stockCost" type="number" min="0" required></label></div><button class="btn primary">Add Stock</button></form></div>
+  <div class="card"><h3>🧾 Add Udhaar</h3><form id="debtForm"><label>Customer<input id="debtName" required placeholder="Customer name"></label><div class="two"><label>Phone<input id="debtPhone" placeholder="Phone"></label><label>Amount ₹<input id="debtAmount" type="number" min="1" required></label></div><button class="btn primary">Save Udhaar</button></form></div>
+ </div>
+ <div class="section"><div class="stats">
+  <div class="stat"><b id="totalSales">₹0</b><span>Total sales</span></div><div class="stat"><b id="totalProfit">₹0</b><span>Estimated gross profit</span></div><div class="stat"><b id="totalDebt">₹0</b><span>Udhaar pending</span></div>
+ </div></div>
+ <div class="section card"><div class="rowhead"><h2>Recent Sales</h2><button class="btn" onclick="exportData()">Export backup</button></div><div id="salesList" class="small">No sales added yet.</div></div>
+ <div class="section card"><h2>Stock Register</h2><div id="stockList" class="small">No stock added yet.</div></div>
+ <div class="section card"><h2>Udhaar Register</h2><div id="debtList" class="small">No udhaar added yet.</div></div>
+ <button class="btn danger" onclick="clearData()">Clear all manager data</button>
+</section>
+</main>
+<footer>© Tick and Touch • Mohan Road, Buddheswar, Lucknow • 8707678227</footer>
+<script>
+const $=id=>document.getElementById(id);
+function showTab(tab){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(tab).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='admin')render();}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+const get=k=>JSON.parse(localStorage.getItem('tt_'+k)||'[]');
+const put=(k,v)=>localStorage.setItem('tt_'+k,JSON.stringify(v));
+$('bookingForm').addEventListener('submit',e=>{e.preventDefault();let msg=`Tick and Touch booking%0AName: ${$('custName').value}%0APhone: ${$('custPhone').value}%0AService: ${$('service').value}%0AModel: ${$('device').value}%0AProblem: ${$('problem').value}`;window.open('https://wa.me/918707678227?text='+msg,'_blank');});
+$('saleForm').addEventListener('submit',e=>{e.preventDefault();let a=Number($('saleAmount').value),c=Number($('saleCost').value);let x=get('sales');x.unshift({name:$('saleName').value,amount:a,cost:c,profit:a-c,date:new Date().toLocaleString()});put('sales',x);e.target.reset();render();});
+$('stockForm').addEventListener('submit',e=>{e.preventDefault();let x=get('stock');x.unshift({name:$('stockName').value,qty:Number($('stockQty').value),cost:Number($('stockCost').value),date:new Date().toLocaleDateString()});put('stock',x);e.target.reset();render();});
+$('debtForm').addEventListener('submit',e=>{e.preventDefault();let x=get('debt');x.unshift({name:$('debtName').value,phone:$('debtPhone').value,amount:Number($('debtAmount').value),date:new Date().toLocaleDateString()});put('debt',x);e.target.reset();render();});
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+function render(){let s=get('sales'),st=get('stock'),d=get('debt');$('totalSales').textContent=money(s.reduce((a,x)=>a+x.amount,0));$('totalProfit').textContent=money(s.reduce((a,x)=>a+x.profit,0));$('totalDebt').textContent=money(d.reduce((a,x)=>a+x.amount,0));
+$('salesList').innerHTML=s.length?'<table><tr><th>Item</th><th>Sale</th><th>Profit</th><th>Date</th></tr>'+s.map(x=>`<tr><td>${esc(x.name)}</td><td>${money(x.amount)}</td><td>${money(x.profit)}</td><td>${esc(x.date)}</td></tr>`).join('')+'</table>':'No sales added yet.';
+$('stockList').innerHTML=st.length?'<table><tr><th>Product</th><th>Qty</th><th>Purchase total</th></tr>'+st.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${money(x.cost)}</td></tr>`).join('')+'</table>':'No stock added yet.';
+$('debtList').innerHTML=d.length?'<table><tr><th>Customer</th><th>Phone</th><th>Pending</th></tr>'+d.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${money(x.amount)}</td></tr>`).join('')+'</table>':'No udhaar added yet.';}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function exportData(){let data={sales:get('sales'),stock:get('stock'),debt:get('debt')};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='tick-and-touch-backup.json';a.click();URL.revokeObjectURL(a.href);}
+function clearData(){if(confirm('Delete all sales, stock and udhaar data from this device?')){['sales','stock','debt'].forEach(k=>localStorage.removeItem('tt_'+k));render();}}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
