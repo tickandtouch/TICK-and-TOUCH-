@@ -1,118 +1,2651 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1220"><meta name="description" content="Tick and Touch - Mobile and watch repair, accessories and shop management">
-<link rel="manifest" href="manifest.json">
-<title>Tick and Touch</title>
-<style>
-:root{--bg:#f4f7fb;--ink:#152238;--muted:#64748b;--blue:#1769e0;--navy:#0b1220;--line:#e5eaf1;--white:#fff;--green:#138a58}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(120deg,#0b1220,#173b70);color:white;padding:22px 18px 18px}
-.wrap{max-width:1050px;margin:auto} .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-weight:850;font-size:22px;letter-spacing:.2px}.tag{color:#c9d8f0;font-size:12px;margin-top:3px}
-.pill{border:1px solid #54709b;border-radius:999px;padding:7px 11px;font-size:12px;color:#e8f1ff}
-nav{display:flex;gap:8px;overflow:auto;padding:14px 0 0}
-nav button,.btn{border:0;border-radius:10px;padding:10px 13px;background:#e8eef8;color:#17365f;font-weight:700;cursor:pointer;white-space:nowrap}
-nav button.active,.btn.primary{background:var(--blue);color:white}
-main{max-width:1050px;margin:20px auto;padding:0 15px 35px}
-.hero{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:center}
-h1{font-size:28px;margin:0 0 8px}h2{font-size:19px;margin:0 0 14px}p{color:var(--muted);line-height:1.5;margin:6px 0 14px}
-.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{display:inline-block;text-decoration:none}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f2f6fc;border-radius:13px;padding:14px}.stat b{font-size:20px;display:block}.stat span{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:16px}
-.card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.ico{font-size:25px}.card h3{font-size:15px;margin:8px 0 5px}.card p{font-size:13px;margin:0}
-.section{margin-top:22px}.hidden{display:none!important}
-form{display:grid;gap:11px}label{font-size:13px;font-weight:700;color:#334155}input,select,textarea{width:100%;margin-top:5px;padding:11px 12px;border:1px solid #d7dfeb;border-radius:10px;font:inherit;background:white;color:var(--ink)}
-textarea{min-height:75px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
-.rowhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.notice{background:#fff7e6;border:1px solid #f3dfae;border-radius:12px;padding:12px;font-size:12px;color:#72551b;margin-top:15px}
-.small{font-size:12px;color:var(--muted)}.danger{background:#fff0f0;color:#a12b2b}.success{color:var(--green);font-weight:700}
-footer{text-align:center;color:#7b8798;font-size:12px;padding:22px}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}h1{font-size:24px}}
-@media(max-width:430px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.pill{display:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081426" />
+  <title>TICK AND TOUCH — Business Management System</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --navy-deep: #071120;
+      --navy-main: #0D1E38;
+      --navy-card: #122747;
+      --navy-soft: #1A355E;
+      --gold: #D4AF37;
+      --gold-light: #E8CA68;
+      --gold-dim: rgba(212, 175, 55, 0.16);
+      --ivory: #FAF8F2;
+      --ivory-card: #FFFFFF;
+      --ivory-muted: #F2EFE6;
+      --text-dark: #0D1E38;
+      --text-muted: #5A677D;
+      --text-light: #F7F5EE;
+      --border-light: #E3DCC8;
+      --border-navy: rgba(212, 175, 55, 0.28);
+      --success: #157347;
+      --success-bg: #E6F4EA;
+      --warning: #9A6700;
+      --warning-bg: #FFF6DC;
+      --danger: #B42318;
+      --danger-bg: #FEE4E2;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 10px 28px rgba(7, 17, 32, 0.10);
+      --bottom-nav-h: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(212, 175, 55, 0.2);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--ivory);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Auth & Setup Screen */
+    .auth-shell {
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #17335E 0%, var(--navy-deep) 65%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--ivory-card);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy-main);
+      color: var(--gold-light);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .auth-title {
+      margin: 12px 0 4px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy-main);
+      letter-spacing: 0.02em;
+    }
+
+    .auth-sub {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* App Layout */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding-bottom: calc(var(--bottom-nav-h) + 16px);
+    }
+
+    @media (min-width: 960px) {
+      .app-shell {
+        padding-bottom: 24px;
+      }
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-main));
+      color: var(--text-light);
+      border-bottom: 1.5px solid var(--gold);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+    }
+
+    .topbar-brand p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: #D7DFEC;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .desktop-nav {
+      display: none;
+      background: var(--navy-main);
+      border-bottom: 1px solid var(--border-navy);
+      padding: 0 16px;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    @media (min-width: 960px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #D5DFEE;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-btn.active {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    /* Mobile Bottom Navigation (Android thumb-friendly) */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottom-nav-h);
+      background: var(--navy-deep);
+      border-top: 1.5px solid var(--gold);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 40;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    @media (min-width: 960px) {
+      .mobile-bottom-nav {
+        display: none;
+      }
+    }
+
+    .mob-nav-btn {
+      background: transparent;
+      border: none;
+      color: #C7D2E5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 2px;
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .mob-nav-btn .ico {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .mob-nav-btn.active {
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .more-drawer {
+      position: fixed;
+      bottom: calc(var(--bottom-nav-h) + 8px);
+      left: 12px;
+      right: 12px;
+      background: var(--navy-main);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px;
+      z-index: 45;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.45);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .more-drawer button {
+      background: var(--navy-card);
+      color: var(--ivory);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .more-drawer button.active {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    /* Container & Cards */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy-main);
+    }
+
+    .section-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--ivory-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-navy {
+      background: linear-gradient(145deg, var(--navy-main), var(--navy-card));
+      color: var(--text-light);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-navy .card-title {
+      color: var(--gold-light);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-box {
+      background: var(--ivory-card);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--navy-main);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      box-shadow: 0 4px 14px rgba(7, 17, 32, 0.05);
+    }
+
+    .kpi-box.gold {
+      border-top-color: var(--gold);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      margin: 6px 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy-main);
+      word-break: break-word;
+    }
+
+    .kpi-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Forms & Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .form-grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-main);
+    }
+
+    .card-navy .field label {
+      color: var(--gold-light);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #C9D2E0;
+      background: #FFFFFF;
+      color: var(--text-dark);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--navy-main);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--navy-main);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--navy-main);
+      border: 1.5px solid var(--navy-main);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    /* Alerts & Badges */
+    .alert {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      border-left: 4px solid;
+    }
+
+    .alert-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-left-color: var(--warning);
+    }
+
+    .alert-err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-left-color: var(--danger);
+    }
+
+    .alert-ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border-left-color: var(--success);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-navy {
+      background: #E4ECF7;
+      color: var(--navy-main);
+    }
+
+    .badge-gold {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .badge-ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-err {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 13px;
+      background: #FFFFFF;
+    }
+
+    th {
+      background: var(--navy-main);
+      color: var(--gold-light);
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #ECE7D8;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tab-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--navy-main);
+      background: #FFFFFF;
+      color: var(--navy-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 38px;
+    }
+
+    .tab-pill.active {
+      background: var(--navy-main);
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    .toast-container {
+      position: fixed;
+      top: 68px;
+      right: 14px;
+      left: 14px;
+      max-width: 440px;
+      margin-left: auto;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .toast.ok { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+    .toast.err { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+    .toast.warn { background: var(--warning-bg); color: var(--warning); border-color: var(--warning); }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .split-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+  </style>
 </head>
 <body>
-<header><div class="wrap">
- <div class="top"><div><div class="brand">TICK AND TOUCH</div><div class="tag">Mobile Repairing • Watch Repairing • Accessories</div></div><div class="pill">MODERN SERVICE HUB</div></div>
- <nav>
-  <button class="active" data-tab="home">Home</button><button data-tab="booking">Book Repair</button><button data-tab="shop">Shop</button><button data-tab="admin">Shop Manager</button>
- </nav>
-</div></header>
-<main>
-<section id="home">
- <div class="hero">
-  <div><div class="small success">WELCOME TO TICK AND TOUCH</div><h1>Repair. Refresh. Reconnect.</h1>
-   <p>Mobile aur watch repairing, accessories aur customer service — sab ek jagah.</p>
-   <div class="actions"><button class="btn primary" onclick="showTab('booking')">Book a Repair</button><a class="btn" href="tel:8707678227">Call Shop</a><a class="btn" target="_blank" href="https://wa.me/918707678227">WhatsApp</a></div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- OWNER AUTHENTICATION & SUPABASE ANON KEY GATE -->
+  <section id="authView" class="auth-shell">
+    <div class="auth-card">
+      <div class="brand-badge">★ Mohan Road, Buddheswar, Lucknow</div>
+      <h1 class="auth-title">TICK AND TOUCH</h1>
+      <p class="auth-sub">
+        Mobile Repairing • Watch Repairing • Accessories &amp; New Watches<br />
+        Contact: <strong>8707678227</strong> • Owner-Restricted Portal
+      </p>
+
+      <div id="authNotice" class="alert alert-warn">
+        <strong>Owner Access Only:</strong> Login is permitted strictly for
+        <span class="mono">shivamsharma8470955072@gmail.com</span> (UID: <span class="mono">08ecfbb8-7a59-4dfe-8558-4a994475257a</span>).
+      </div>
+
+      <div id="authError" class="alert alert-err hidden"></div>
+
+      <form id="loginForm" class="form-grid" novalidate>
+        <div class="field">
+          <label for="supabaseAnonKeyInput">Supabase Publishable / Anon Key (Never Service Role)</label>
+          <input
+            type="password"
+            id="supabaseAnonKeyInput"
+            placeholder="Paste your Supabase anon / publishable key"
+            autocomplete="off"
+            required
+          />
+          <small style="color: var(--text-muted); font-size: 11px;">
+            Saved locally on this device browser for convenience; project URL is locked to <span class="mono">emuaxcqegyxtnygbnpoj.supabase.co</span>.
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="loginEmail">Authorized Owner Email</label>
+          <input
+            type="email"
+            id="loginEmail"
+            value="shivamsharma8470955072@gmail.com"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Owner Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter your Supabase account password"
+            required
+          />
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary">
+          Sign In to Tick &amp; Touch
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION -->
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <h1>TICK AND TOUCH</h1>
+        <p>Mohan Road, Buddheswar, Lucknow • 📞 8707678227</p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="refreshAllBtn" class="btn btn-outline-light btn-sm" title="Sync latest data">
+          ↻ Sync
+        </button>
+        <button type="button" id="logoutBtn" class="btn btn-gold btn-sm">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <nav class="desktop-nav" aria-label="Primary Modules">
+      <button type="button" class="nav-btn active" data-module="dashboard">Dashboard</button>
+      <button type="button" class="nav-btn" data-module="repairs">Repairs</button>
+      <button type="button" class="nav-btn" data-module="sales">Sales</button>
+      <button type="button" class="nav-btn" data-module="stock">Stock</button>
+      <button type="button" class="nav-btn" data-module="udhaar">Udhaar</button>
+      <button type="button" class="nav-btn" data-module="expenses">Expenses</button>
+      <button type="button" class="nav-btn" data-module="sanwaliya">Sanwaliya 2%</button>
+      <button type="button" class="nav-btn" data-module="backup">Backup / Restore</button>
+    </nav>
+
+    <main class="container">
+      <!-- 1. DASHBOARD -->
+      <section id="mod-dashboard" class="module-panel">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Business Dashboard</h2>
+            <p class="section-sub">Real-time shop accounting overview — estimates never counted as actual profit</p>
+          </div>
+        </div>
+
+        <div id="missingCostWarning" class="alert alert-warn hidden">
+          <strong>Incomplete Cost Data Warning:</strong> One or more recorded sales have missing or zero cost price (<span class="mono">cost_price ≤ 0</span>). Net profit is <strong>not</strong> complete until all product cost prices are verified.
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box gold">
+            <div class="kpi-label">Sales Gross Margin</div>
+            <div id="kpiGrossMargin" class="kpi-value">₹0.00</div>
+            <div id="kpiSalesRevNote" class="kpi-note">Revenue: ₹0.00 • COGS: ₹0.00</div>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-label">Total Expenses</div>
+            <div id="kpiExpenses" class="kpi-value">₹0.00</div>
+            <div class="kpi-note">Recorded shop expenses (separate from margin)</div>
+          </div>
+
+          <div class="kpi-box gold">
+            <div class="kpi-label">Pending Udhaar</div>
+            <div id="kpiUdhaarPending" class="kpi-value">₹0.00</div>
+            <div id="kpiUdhaarNote" class="kpi-note">Total Udhaar: ₹0.00 • Paid: ₹0.00</div>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-label">Active Repairs</div>
+            <div id="kpiActiveRepairs" class="kpi-value">0</div>
+            <div id="kpiRepairEstNote" class="kpi-note">Est. Pipeline: ₹0.00 (Not actual profit)</div>
+          </div>
+        </div>
+
+        <div class="split-grid split-grid-2">
+          <div class="card">
+            <h3 class="card-title">Stock &amp; Watch/Accessory Inventory</h3>
+            <p style="margin: 0 0 8px; font-size: 13px;">
+              Total Stock Units: <strong id="dashStockUnits">0</strong> across <strong id="dashStockItems">0</strong> items
+            </p>
+            <p style="margin: 0 0 8px; font-size: 13px;">
+              Purchase Valuation: <strong id="dashStockCostVal">₹0.00</strong> • Potential Sale Value: <strong id="dashStockSellVal">₹0.00</strong>
+            </p>
+            <div id="dashLowStockList" style="font-size: 12px; color: var(--text-muted);">No low-stock items (threshold ≤ 2 units).</div>
+          </div>
+
+          <div class="card card-navy">
+            <h3 class="card-title">Sanwaliya Seth Ji Ledger (2% of Verified Net Profit)</h3>
+            <p style="margin: 0 0 8px; font-size: 13px;">
+              Tick and Touch 2% Share: <strong id="dashSanShop">₹0.00</strong>
+            </p>
+            <p style="margin: 0 0 8px; font-size: 13px;">
+              Property Brokerage 2% Share: <strong id="dashSanProp">₹0.00</strong>
+            </p>
+            <p style="margin: 0; font-size: 11px; color: #D7DFEC;">
+              Calculated strictly as 2% of manually verified NET PROFIT — separate accounts, never from sales revenue or repair estimates.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. REPAIR MANAGEMENT -->
+      <section id="mod-repairs" class="module-panel hidden">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Repair Management</h2>
+            <p class="section-sub">Mobile &amp; watch repairs — estimated charges &amp; advances are tracked separately from realized profit</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">New Repair Ticket</h3>
+          <form id="repairForm" class="form-grid form-grid-4" novalidate>
+            <div class="field">
+              <label for="repCustomer">Customer Name *</label>
+              <input type="text" id="repCustomer" required placeholder="e.g., Ramesh Verma" />
+            </div>
+            <div class="field">
+              <label for="repPhone">Phone *</label>
+              <input type="tel" id="repPhone" required placeholder="10-digit mobile number" />
+            </div>
+            <div class="field">
+              <label for="repDevice">Device (Mobile / Watch) *</label>
+              <input type="text" id="repDevice" required placeholder="e.g., Redmi Note 13 / Titan Watch" />
+            </div>
+            <div class="field">
+              <label for="repProblem">Problem *</label>
+              <input type="text" id="repProblem" required placeholder="e.g., Display / Charging / Battery" />
+            </div>
+            <div class="field">
+              <label for="repStatus">Repair Status</label>
+              <select id="repStatus">
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Waiting for Parts">Waiting for Parts</option>
+                <option value="Completed">Completed</option>
+                <option value="Delivered">Delivered</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="repEstCost">Estimated Cost (₹) *</label>
+              <input type="number" id="repEstCost" step="0.01" min="0" value="0" required />
+            </div>
+            <div class="field">
+              <label for="repAdvance">Advance Paid (₹)</label>
+              <input type="number" id="repAdvance" step="0.01" min="0" value="0" />
+            </div>
+            <div class="field">
+              <label for="repBalancePreview">Calculated Balance (₹)</label>
+              <input type="text" id="repBalancePreview" readonly value="₹0.00" style="background: var(--ivory-muted); font-weight: 700;" />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <button type="submit" id="repairSubmitBtn" class="btn btn-primary">+ Save Repair Ticket</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-head" style="margin-bottom: 10px;">
+            <h3 class="card-title" style="margin: 0;">Repair Tickets</h3>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <input type="search" id="repairSearch" placeholder="Search customer, phone, device..." style="min-height: 38px; padding: 6px 10px; border-radius: 8px; border: 1.5px solid #C9D2E0;" />
+              <select id="repairFilterStatus" style="min-height: 38px; padding: 6px 10px; border-radius: 8px; border: 1.5px solid #C9D2E0;">
+                <option value="ALL">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Waiting for Parts">Waiting for Parts</option>
+                <option value="Completed">Completed</option>
+                <option value="Delivered">Delivered</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer / Phone</th>
+                  <th>Device &amp; Problem</th>
+                  <th>Status</th>
+                  <th>Est. Cost</th>
+                  <th>Advance</th>
+                  <th>Balance</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="repairsTbody">
+                <tr><td colspan="8">Loading repairs...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SALES MANAGEMENT -->
+      <section id="mod-sales" class="module-panel hidden">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Sales Management</h2>
+            <p class="section-sub">Record accessories, new watches &amp; item sales with gross margin calculation</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Record Sale</h3>
+          <form id="saleForm" class="form-grid form-grid-4" novalidate>
+            <div class="field">
+              <label for="saleStockSelect">Optional: Link Stock Item</label>
+              <select id="saleStockSelect">
+                <option value="">-- Manual Entry (No Stock Deduction) --</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="saleProduct">Product Name *</label>
+              <input type="text" id="saleProduct" required placeholder="e.g., Fast Charger / Smartwatch" />
+            </div>
+            <div class="field">
+              <label for="saleQty">Quantity *</label>
+              <input type="number" id="saleQty" min="1" step="1" value="1" required />
+            </div>
+            <div class="field">
+              <label for="saleCostPrice">Unit Cost Price (₹) *</label>
+              <input type="number" id="saleCostPrice" min="0" step="0.01" value="0" required />
+            </div>
+            <div class="field">
+              <label for="salePrice">Unit Sale Price (₹) *</label>
+              <input type="number" id="salePrice" min="0" step="0.01" value="0" required />
+            </div>
+            <div class="field">
+              <label>Gross Margin Preview</label>
+              <input type="text" id="saleMarginPreview" readonly value="₹0.00 (0.0%)" style="background: var(--ivory-muted); font-weight: 700;" />
+            </div>
+            <div class="field" style="grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 10px;">
+              <input type="checkbox" id="saleDeductStock" checked style="width: 18px; height: 18px; min-height: 18px;" />
+              <label for="saleDeductStock" style="margin: 0; font-weight: 600;">Deduct quantity from linked stock item (blocks if stock is insufficient)</label>
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <button type="submit" id="saleSubmitBtn" class="btn btn-primary">+ Record Sale</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Sales Ledger &amp; Gross Margin</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Product</th>
+                  <th>Qty</th>
+                  <th>Cost / Unit</th>
+                  <th>Sale / Unit</th>
+                  <th>Total Sale</th>
+                  <th>Gross Margin</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="salesTbody">
+                <tr><td colspan="8">Loading sales...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. STOCK MANAGEMENT -->
+      <section id="mod-stock" class="module-panel hidden">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Stock Management</h2>
+            <p class="section-sub">Add, view, and adjust stock quantities — negative stock is strictly prevented</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Add New Stock Item</h3>
+          <form id="stockForm" class="form-grid form-grid-4" novalidate>
+            <div class="field">
+              <label for="stockProduct">Product Name *</label>
+              <input type="text" id="stockProduct" required placeholder="e.g., Tempered Glass / Neckband" />
+            </div>
+            <div class="field">
+              <label for="stockQty">Opening Quantity *</label>
+              <input type="number" id="stockQty" min="0" step="1" value="0" required />
+            </div>
+            <div class="field">
+              <label for="stockPurchasePrice">Purchase Price (₹) *</label>
+              <input type="number" id="stockPurchasePrice" min="0" step="0.01" value="0" required />
+            </div>
+            <div class="field">
+              <label for="stockSellingPrice">Selling Price (₹) *</label>
+              <input type="number" id="stockSellingPrice" min="0" step="0.01" value="0" required />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <button type="submit" id="stockSubmitBtn" class="btn btn-primary">+ Add Stock Item</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Current Stock Inventory</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Available Qty</th>
+                  <th>Purchase Price</th>
+                  <th>Selling Price</th>
+                  <th>Adjust Qty (+ / -)</th>
+                </tr>
+              </thead>
+              <tbody id="stockTbody">
+                <tr><td colspan="5">Loading stock...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. UDHAAR (CUSTOMER CREDIT & PARTIAL PAYMENTS) -->
+      <section id="mod-udhaar" class="module-panel hidden">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Udhaar Management</h2>
+            <p class="section-sub">Track customer credit, receive partial payments, and prevent overpayment</p>
+          </div>
+        </div>
+
+        <div class="split-grid split-grid-2">
+          <div class="card">
+            <h3 class="card-title">Add Udhaar Customer</h3>
+            <form id="debtForm" class="form-grid" novalidate>
+              <div class="field">
+                <label for="debtCustomer">Customer Name *</label>
+                <input type="text" id="debtCustomer" required placeholder="Customer full name" />
+              </div>
+              <div class="field">
+                <label for="debtPhone">Phone *</label>
+                <input type="tel" id="debtPhone" required placeholder="Mobile number" />
+              </div>
+              <div class="form-grid form-grid-2">
+                <div class="field">
+                  <label for="debtAmount">Total Udhaar Amount (₹) *</label>
+                  <input type="number" id="debtAmount" min="0.01" step="0.01" required />
+                </div>
+                <div class="field">
+                  <label for="debtPaid">Initial Paid (₹)</label>
+                  <input type="number" id="debtPaid" min="0" step="0.01" value="0" />
+                </div>
+              </div>
+              <button type="submit" id="debtSubmitBtn" class="btn btn-primary">+ Add Udhaar Account</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Receive Partial Payment</h3>
+            <form id="debtPaymentForm" class="form-grid" novalidate>
+              <div class="field">
+                <label for="paymentDebtSelect">Select Pending Udhaar Account *</label>
+                <select id="paymentDebtSelect" required>
+                  <option value="">-- Select customer with pending balance --</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Pending Balance Available</label>
+                <input type="text" id="paymentPendingInfo" readonly value="₹0.00" style="background: var(--ivory-muted); font-weight: 700;" />
+              </div>
+              <div class="field">
+                <label for="paymentAmountInput">Payment Amount Received (₹) *</label>
+                <input type="number" id="paymentAmountInput" min="0.01" step="0.01" required />
+              </div>
+              <button type="submit" id="debtPaymentSubmitBtn" class="btn btn-gold">Record Partial Payment</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Udhaar Accounts &amp; Pending Balances</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Phone</th>
+                  <th>Total Udhaar</th>
+                  <th>Paid</th>
+                  <th>Pending Balance</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="debtsTbody">
+                <tr><td colspan="7">Loading udhaar accounts...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Recent Partial Payment History (<span class="mono">debt_payments</span>)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Payment Received</th>
+                </tr>
+              </thead>
+              <tbody id="debtPaymentsTbody">
+                <tr><td colspan="3">Loading payment history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. EXPENSES -->
+      <section id="mod-expenses" class="module-panel hidden">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Expenses Ledger</h2>
+            <p class="section-sub">Track shop expenses separately from sales gross margin</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Add Expense</h3>
+          <form id="expenseForm" class="form-grid form-grid-3" novalidate>
+            <div class="field" style="grid-column: span 2;">
+              <label for="expenseDesc">Expense Description *</label>
+              <input type="text" id="expenseDesc" required placeholder="e.g., Shop electricity bill, solder wire, tea/cleaning" />
+            </div>
+            <div class="field">
+              <label for="expenseAmount">Amount (₹) *</label>
+              <input type="number" id="expenseAmount" min="0.01" step="0.01" required />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <button type="submit" id="expenseSubmitBtn" class="btn btn-primary">+ Add Expense</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Expenses History</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Amount</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="expensesTbody">
+                <tr><td colspan="4">Loading expenses...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SANWALIYA SETH JI LEDGER -->
+      <section id="mod-sanwaliya" class="module-panel hidden">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Sanwaliya Seth Ji Ledger (2%)</h2>
+            <p class="section-sub">2% of manually verified NET PROFIT — Tick and Touch &amp; Property Brokerage kept strictly separate</p>
+          </div>
+        </div>
+
+        <div class="alert alert-warn">
+          <strong>Accounting Rule:</strong> Enter only <strong>manually verified NET PROFIT</strong> after accounting for real costs and expenses. Never enter gross sales revenue or repair estimates. The system automatically computes <strong>2.00%</strong> (<span class="mono">share_amount</span>).
+        </div>
+
+        <div class="card card-navy">
+          <h3 class="card-title">Record Manually Verified Net Profit &amp; 2% Share</h3>
+          <form id="sanwaliyaForm" class="form-grid form-grid-3" novalidate>
+            <div class="field">
+              <label for="sanBusinessType">Business Vertical *</label>
+              <select id="sanBusinessType" required>
+                <option value="Tick and Touch">Tick and Touch</option>
+                <option value="Property Brokerage">Property Brokerage</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sanVerifiedProfit">Manually Verified Net Profit (₹) *</label>
+              <input type="number" id="sanVerifiedProfit" step="0.01" required placeholder="e.g., 10000" />
+            </div>
+            <div class="field">
+              <label>Calculated 2% Share (₹)</label>
+              <input type="text" id="sanSharePreview" readonly value="₹0.00" style="background: #FFF9E6; color: var(--navy-deep); font-weight: 800;" />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <button type="submit" id="sanSubmitBtn" class="btn btn-gold">+ Save Sanwaliya Entry</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="tabs-bar">
+          <button type="button" class="tab-pill active" data-san-filter="ALL">All Records</button>
+          <button type="button" class="tab-pill" data-san-filter="Tick and Touch">Tick and Touch</button>
+          <button type="button" class="tab-pill" data-san-filter="Property Brokerage">Property Brokerage</button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Sanwaliya Seth Ji Ledger Entries</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Business Type</th>
+                  <th>Verified Net Profit</th>
+                  <th>2% Share</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="sanwaliyaTbody">
+                <tr><td colspan="5">Loading ledger entries...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. JSON BACKUP & RESTORE -->
+      <section id="mod-backup" class="module-panel hidden">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">JSON Backup &amp; Restore</h2>
+            <p class="section-sub">Paginated full export across all 7 tables and validated, duplicate-safe JSON restore</p>
+          </div>
+        </div>
+
+        <div class="split-grid split-grid-2">
+          <div class="card">
+            <h3 class="card-title">Export Full JSON Backup</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 0;">
+              Fetches all rows in paginated batches (500 rows per page) across <span class="mono">repairs</span>, <span class="mono">sales</span>, <span class="mono">stock</span>, <span class="mono">debts</span>, <span class="mono">debt_payments</span>, <span class="mono">expenses</span>, and <span class="mono">sanwaliya_ledger</span>.
+            </p>
+            <button type="button" id="exportBackupBtn" class="btn btn-primary">⬇ Download Full JSON Backup</button>
+            <div id="exportStatus" style="margin-top: 10px; font-size: 12px; color: var(--text-muted);"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Validate &amp; Restore JSON Backup</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 0;">
+              Validates structure and schema tables, skips records whose <span class="mono">id</span> already exists in your database or file, and binds <span class="mono">user_id</span> to your verified owner UID.
+            </p>
+            <div class="field" style="margin-bottom: 10px;">
+              <label for="backupFileInput">Select Backup JSON File</label>
+              <input type="file" id="backupFileInput" accept=".json,application/json" />
+            </div>
+            <div id="restorePreview" class="alert alert-warn hidden"></div>
+            <button type="button" id="restoreBackupBtn" class="btn btn-gold" disabled>⬆ Restore Valid New Records</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ANDROID MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+      <button type="button" class="mob-nav-btn active" data-module="dashboard">
+        <span class="ico">📊</span><span>Home</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-module="repairs">
+        <span class="ico">🔧</span><span>Repairs</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-module="sales">
+        <span class="ico">🧾</span><span>Sales</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-module="stock">
+        <span class="ico">📦</span><span>Stock</span>
+      </button>
+      <button type="button" id="moreDrawerToggle" class="mob-nav-btn">
+        <span class="ico">☰</span><span>More</span>
+      </button>
+    </nav>
+
+    <div id="moreDrawer" class="more-drawer hidden">
+      <button type="button" data-module="udhaar">💳 Udhaar</button>
+      <button type="button" data-module="expenses">💸 Expenses</button>
+      <button type="button" data-module="sanwaliya">🪔 Sanwaliya 2%</button>
+      <button type="button" data-module="backup">💾 Backup/Restore</button>
+    </div>
   </div>
-  <div class="stats"><div class="stat"><b>Mobile</b><span>Repair & accessories</span></div><div class="stat"><b>Watches</b><span>Repair & new watches</span></div><div class="stat"><b>Support</b><span>Call / WhatsApp</span></div></div>
- </div>
- <div class="section"><h2>Our Services</h2><div class="grid">
-  <div class="card"><div class="ico">📱</div><h3>Mobile Repairing</h3><p>Display, body, mic, speaker, charging and other repair enquiries.</p></div>
-  <div class="card"><div class="ico">⌚</div><h3>Watch Repairing</h3><p>Watch servicing, cell replacement and repair enquiries.</p></div>
-  <div class="card"><div class="ico">🎧</div><h3>Accessories</h3><p>Mobile accessories, audio products and daily-use essentials.</p></div>
- </div></div>
- <div class="notice">Shop details: Mohan Road, Buddheswar, Lucknow • Phone: 8707678227. Please confirm service availability and price with the shop.</div>
-</section>
 
-<section id="booking" class="hidden">
- <div class="card"><h2>Book a Repair / Enquiry</h2><p>Details bharo. WhatsApp par message ready ho jayega.</p>
- <form id="bookingForm">
-  <div class="two"><label>Your name<input id="custName" required placeholder="Name"></label><label>Mobile number<input id="custPhone" required inputmode="tel" placeholder="10-digit number"></label></div>
-  <div class="two"><label>Service<select id="service"><option>Mobile repairing</option><option>Watch repairing</option><option>Accessories enquiry</option><option>New watch enquiry</option></select></label><label>Device / model<input id="device" placeholder="e.g. Redmi Note 12"></label></div>
-  <label>Problem / requirement<textarea id="problem" placeholder="Display broken, battery issue, watch cell..."></textarea></label>
-  <button class="btn primary" type="submit">Send Booking on WhatsApp</button>
- </form></div>
-</section>
+  <script>
+    (function () {
+      "use strict";
 
-<section id="shop" class="hidden">
- <div class="rowhead"><h2>Products & Enquiries</h2><span class="small">Catalogue demo</span></div>
- <div class="grid">
-  <div class="card"><div class="ico">🔌</div><h3>Chargers & Cables</h3><p>Ask for available models and prices.</p><a class="btn" href="https://wa.me/918707678227?text=Hi%20Tick%20and%20Touch%2C%20charger%20and%20cable%20availability%20batayein." target="_blank">Enquire</a></div>
-  <div class="card"><div class="ico">🎧</div><h3>Earphones & Buds</h3><p>Check current stock and offers.</p><a class="btn" href="https://wa.me/918707678227?text=Hi%2C%20earphones%20and%20buds%20ke%20options%20batayein." target="_blank">Enquire</a></div>
-  <div class="card"><div class="ico">⌚</div><h3>Watches</h3><p>New watches and watch accessories.</p><a class="btn" href="https://wa.me/918707678227?text=Hi%2C%20watches%20ki%20collection%20aur%20price%20batayein." target="_blank">Enquire</a></div>
- </div>
-</section>
+      // =========================================================================
+      // CONSTANTS & OWNER SECURITY CONFIGURATION
+      // =========================================================================
+      const SUPABASE_URL = "https://emuaxcqegyxtnygbnpoj.supabase.co";
+      const OWNER_EMAIL = "shivamsharma8470955072@gmail.com";
+      const OWNER_UID = "08ecfbb8-7a59-4dfe-8558-4a994475257a";
+      const STORAGE_ANON_KEY = "tnt_supabase_anon_key_v1";
 
-<section id="admin" class="hidden">
- <div class="rowhead"><h2>Shop Manager</h2><span class="small">This device only</span></div>
- <div class="notice">Demo manager: entries isi browser/device mein save hoti hain. Abhi cloud sync, login aur multi-device access nahi hai. Backup ke liye Export use karein.</div>
- <div class="grid">
-  <div class="card"><h3>➕ Add Sale</h3><form id="saleForm"><label>Item / service<input id="saleName" required placeholder="Display replacement"></label><div class="two"><label>Sale ₹<input id="saleAmount" type="number" min="0" required></label><label>Cost ₹<input id="saleCost" type="number" min="0" value="0" required></label></div><button class="btn primary">Save Sale</button></form></div>
-  <div class="card"><h3>📦 Add Stock</h3><form id="stockForm"><label>Product<input id="stockName" required placeholder="USB cable"></label><div class="two"><label>Quantity<input id="stockQty" type="number" min="1" required></label><label>Purchase total ₹<input id="stockCost" type="number" min="0" required></label></div><button class="btn primary">Add Stock</button></form></div>
-  <div class="card"><h3>🧾 Add Udhaar</h3><form id="debtForm"><label>Customer<input id="debtName" required placeholder="Customer name"></label><div class="two"><label>Phone<input id="debtPhone" placeholder="Phone"></label><label>Amount ₹<input id="debtAmount" type="number" min="1" required></label></div><button class="btn primary">Save Udhaar</button></form></div>
- </div>
- <div class="section"><div class="stats">
-  <div class="stat"><b id="totalSales">₹0</b><span>Total sales</span></div><div class="stat"><b id="totalProfit">₹0</b><span>Estimated gross profit</span></div><div class="stat"><b id="totalDebt">₹0</b><span>Udhaar pending</span></div>
- </div></div>
- <div class="section card"><div class="rowhead"><h2>Recent Sales</h2><button class="btn" onclick="exportData()">Export backup</button></div><div id="salesList" class="small">No sales added yet.</div></div>
- <div class="section card"><h2>Stock Register</h2><div id="stockList" class="small">No stock added yet.</div></div>
- <div class="section card"><h2>Udhaar Register</h2><div id="debtList" class="small">No udhaar added yet.</div></div>
- <button class="btn danger" onclick="clearData()">Clear all manager data</button>
-</section>
-</main>
-<footer>© Tick and Touch • Mohan Road, Buddheswar, Lucknow • 8707678227</footer>
-<script>
-const $=id=>document.getElementById(id);
-function showTab(tab){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(tab).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='admin')render();}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-const get=k=>JSON.parse(localStorage.getItem('tt_'+k)||'[]');
-const put=(k,v)=>localStorage.setItem('tt_'+k,JSON.stringify(v));
-$('bookingForm').addEventListener('submit',e=>{e.preventDefault();let msg=`Tick and Touch booking%0AName: ${$('custName').value}%0APhone: ${$('custPhone').value}%0AService: ${$('service').value}%0AModel: ${$('device').value}%0AProblem: ${$('problem').value}`;window.open('https://wa.me/918707678227?text='+msg,'_blank');});
-$('saleForm').addEventListener('submit',e=>{e.preventDefault();let a=Number($('saleAmount').value),c=Number($('saleCost').value);let x=get('sales');x.unshift({name:$('saleName').value,amount:a,cost:c,profit:a-c,date:new Date().toLocaleString()});put('sales',x);e.target.reset();render();});
-$('stockForm').addEventListener('submit',e=>{e.preventDefault();let x=get('stock');x.unshift({name:$('stockName').value,qty:Number($('stockQty').value),cost:Number($('stockCost').value),date:new Date().toLocaleDateString()});put('stock',x);e.target.reset();render();});
-$('debtForm').addEventListener('submit',e=>{e.preventDefault();let x=get('debt');x.unshift({name:$('debtName').value,phone:$('debtPhone').value,amount:Number($('debtAmount').value),date:new Date().toLocaleDateString()});put('debt',x);e.target.reset();render();});
-function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
-function render(){let s=get('sales'),st=get('stock'),d=get('debt');$('totalSales').textContent=money(s.reduce((a,x)=>a+x.amount,0));$('totalProfit').textContent=money(s.reduce((a,x)=>a+x.profit,0));$('totalDebt').textContent=money(d.reduce((a,x)=>a+x.amount,0));
-$('salesList').innerHTML=s.length?'<table><tr><th>Item</th><th>Sale</th><th>Profit</th><th>Date</th></tr>'+s.map(x=>`<tr><td>${esc(x.name)}</td><td>${money(x.amount)}</td><td>${money(x.profit)}</td><td>${esc(x.date)}</td></tr>`).join('')+'</table>':'No sales added yet.';
-$('stockList').innerHTML=st.length?'<table><tr><th>Product</th><th>Qty</th><th>Purchase total</th></tr>'+st.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${money(x.cost)}</td></tr>`).join('')+'</table>':'No stock added yet.';
-$('debtList').innerHTML=d.length?'<table><tr><th>Customer</th><th>Phone</th><th>Pending</th></tr>'+d.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${money(x.amount)}</td></tr>`).join('')+'</table>':'No udhaar added yet.';}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function exportData(){let data={sales:get('sales'),stock:get('stock'),debt:get('debt')};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='tick-and-touch-backup.json';a.click();URL.revokeObjectURL(a.href);}
-function clearData(){if(confirm('Delete all sales, stock and udhaar data from this device?')){['sales','stock','debt'].forEach(k=>localStorage.removeItem('tt_'+k));render();}}
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
-</body></html>
+      const ALL_TABLES = [
+        "repairs",
+        "sales",
+        "stock",
+        "debts",
+        "debt_payments",
+        "expenses",
+        "sanwaliya_ledger"
+      ];
+
+      // Application State
+      let sb = null;
+      let currentUser = null;
+      let sanFilter = "ALL";
+      let pendingRestorePayload = null;
+
+      const state = {
+        repairs: [],
+        sales: [],
+        stock: [],
+        debts: [],
+        debt_payments: [],
+        expenses: [],
+        sanwaliya_ledger: []
+      };
+
+      // =========================================================================
+      // UTILITIES & FORMATTING
+      // =========================================================================
+      function formatINR(num) {
+        const val = Number(num) || 0;
+        return "₹" + val.toLocaleString("en-IN", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function formatDate(iso) {
+        if (!iso) return "-";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toLocaleString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(message, type = "ok") {
+        const container = document.getElementById("toastContainer");
+        const el = document.createElement("div");
+        el.className = `toast ${type}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.25s ease";
+          setTimeout(() => el.remove(), 260);
+        }, 3800);
+      }
+
+      function setButtonBusy(btn, busy, busyText = "Saving...") {
+        if (!btn) return;
+        if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+        btn.disabled = busy;
+        btn.textContent = busy ? busyText : btn.dataset.origText;
+      }
+
+      function isAuthorizedOwner(user) {
+        if (!user) return false;
+        const emailMatch = (user.email || "").trim().toLowerCase() === OWNER_EMAIL.toLowerCase();
+        const uidMatch = (user.id || "").trim() === OWNER_UID;
+        return emailMatch && uidMatch;
+      }
+
+      // =========================================================================
+      // SUPABASE CLIENT & OWNER AUTHENTICATION
+      // =========================================================================
+      function initSupabaseClient(anonKey) {
+        const cleanKey = (anonKey || "").trim();
+        if (!cleanKey) {
+          throw new Error("Please enter your Supabase Publishable / Anon key.");
+        }
+        if (cleanKey.includes("service_role")) {
+          throw new Error("Service role keys are prohibited in browser code. Use the Anon / Publishable key.");
+        }
+        sb = window.supabase.createClient(SUPABASE_URL, cleanKey, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true
+          }
+        });
+        localStorage.setItem(STORAGE_ANON_KEY, cleanKey);
+        return sb;
+      }
+
+      function showAuthError(msg) {
+        const box = document.getElementById("authError");
+        box.textContent = msg;
+        box.classList.remove("hidden");
+      }
+
+      function hideAuthError() {
+        const box = document.getElementById("authError");
+        box.textContent = "";
+        box.classList.add("hidden");
+      }
+
+      async function enforceOwnerSession(session) {
+        if (!session || !session.user) {
+          currentUser = null;
+          document.getElementById("appView").classList.add("hidden");
+          document.getElementById("authView").classList.remove("hidden");
+          return false;
+        }
+
+        if (!isAuthorizedOwner(session.user)) {
+          await sb.auth.signOut();
+          currentUser = null;
+          document.getElementById("appView").classList.add("hidden");
+          document.getElementById("authView").classList.remove("hidden");
+          showAuthError(
+            "Access Denied: Only the authorized owner account (Email + UID match) may access Tick and Touch."
+          );
+          return false;
+        }
+
+        currentUser = session.user;
+        hideAuthError();
+        document.getElementById("authView").classList.add("hidden");
+        document.getElementById("appView").classList.remove("hidden");
+        await loadAllTables();
+        return true;
+      }
+
+      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideAuthError();
+        const submitBtn = document.getElementById("loginSubmitBtn");
+        const anonKey = document.getElementById("supabaseAnonKeyInput").value.trim();
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        if (email.toLowerCase() !== OWNER_EMAIL.toLowerCase()) {
+          showAuthError("Unauthorized email address. Only the shop owner email is permitted.");
+          return;
+        }
+
+        setButtonBusy(submitBtn, true, "Authenticating...");
+        try {
+          initSupabaseClient(anonKey);
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          await enforceOwnerSession(data.session);
+        } catch (err) {
+          showAuthError(err.message || "Sign-in failed.");
+        } finally {
+          setButtonBusy(submitBtn, false);
+        }
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", async () => {
+        try {
+          if (sb) await sb.auth.signOut();
+        } catch (err) {
+          showToast("Logout error: " + err.message, "err");
+        }
+        currentUser = null;
+        document.getElementById("appView").classList.add("hidden");
+        document.getElementById("authView").classList.remove("hidden");
+      });
+
+      // =========================================================================
+      // NAVIGATION (DESKTOP + ANDROID BOTTOM BAR + MORE DRAWER)
+      // =========================================================================
+      function switchModule(modName) {
+        document.querySelectorAll(".module-panel").forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== `mod-${modName}`);
+        });
+
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.module === modName);
+        });
+
+        document.querySelectorAll(".mob-nav-btn[data-module]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.module === modName);
+        });
+
+        const secondaryMods = ["udhaar", "expenses", "sanwaliya", "backup"];
+        const moreBtn = document.getElementById("moreDrawerToggle");
+        if (moreBtn) {
+          moreBtn.classList.toggle("active", secondaryMods.includes(modName));
+        }
+        document.querySelectorAll("#moreDrawer button").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.module === modName);
+        });
+
+        document.getElementById("moreDrawer").classList.add("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll(".nav-btn, .mob-nav-btn[data-module], #moreDrawer button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mod = btn.dataset.module;
+          if (mod) switchModule(mod);
+        });
+      });
+
+      document.getElementById("moreDrawerToggle").addEventListener("click", () => {
+        document.getElementById("moreDrawer").classList.toggle("hidden");
+      });
+
+      // =========================================================================
+      // DATA LOADING & PAGINATED FETCH
+      // =========================================================================
+      async function fetchAllRowsPaginated(tableName, pageSize = 500) {
+        let allRows = [];
+        let from = 0;
+        while (true) {
+          const to = from + pageSize - 1;
+          const { data, error } = await sb
+            .from(tableName)
+            .select("*")
+            .eq("user_id", OWNER_UID)
+            .order("created_at", { ascending: false })
+            .range(from, to);
+
+          if (error) {
+            throw new Error(`[${tableName}] ${error.message}`);
+          }
+          const batch = data || [];
+          allRows = allRows.concat(batch);
+          if (batch.length < pageSize) break;
+          from += pageSize;
+        }
+        return allRows;
+      }
+
+      async function loadAllTables() {
+        if (!sb || !currentUser || !isAuthorizedOwner(currentUser)) return;
+        const syncBtn = document.getElementById("refreshAllBtn");
+        setButtonBusy(syncBtn, true, "Syncing...");
+        try {
+          const results = await Promise.all(
+            ALL_TABLES.map((tbl) => fetchAllRowsPaginated(tbl))
+          );
+          ALL_TABLES.forEach((tbl, idx) => {
+            state[tbl] = results[idx];
+          });
+          renderAll();
+        } catch (err) {
+          showToast("Failed to load data: " + err.message, "err");
+        } finally {
+          setButtonBusy(syncBtn, false);
+        }
+      }
+
+      document.getElementById("refreshAllBtn").addEventListener("click", loadAllTables);
+
+      // =========================================================================
+      // RENDERING: DASHBOARD & ACCOUNTING CALCULATIONS
+      // =========================================================================
+      function renderAll() {
+        renderDashboard();
+        renderRepairs();
+        renderSales();
+        renderStock();
+        renderUdhaar();
+        renderExpenses();
+        renderSanwaliya();
+      }
+
+      function renderDashboard() {
+        let totalRevenue = 0;
+        let totalCogs = 0;
+        let totalGrossMargin = 0;
+        let hasMissingCost = false;
+
+        for (const s of state.sales) {
+          const qty = Number(s.quantity) || 0;
+          const cp = Number(s.cost_price) || 0;
+          const sp = Number(s.sale_price) || 0;
+          const rev = sp * qty;
+          const cogs = cp * qty;
+          if (cp <= 0) hasMissingCost = true;
+          totalRevenue += rev;
+          totalCogs += cogs;
+          totalGrossMargin += (rev - cogs);
+        }
+
+        let totalExpenses = 0;
+        for (const ex of state.expenses) {
+          totalExpenses += Number(ex.amount) || 0;
+        }
+
+        let totalUdhaar = 0;
+        let totalUdhaarPaid = 0;
+        for (const d of state.debts) {
+          const amt = Number(d.amount) || 0;
+          const paid = Number(d.paid) || 0;
+          totalUdhaar += amt;
+          totalUdhaarPaid += Math.min(paid, amt);
+        }
+        const pendingUdhaar = Math.max(0, totalUdhaar - totalUdhaarPaid);
+
+        const activeStatuses = ["Pending", "In Progress", "Waiting for Parts"];
+        const activeRepairs = state.repairs.filter((r) => activeStatuses.includes(r.repair_status));
+        const activeEstTotal = activeRepairs.reduce((acc, r) => acc + (Number(r.estimated_cost) || 0), 0);
+
+        let stockUnits = 0;
+        let stockCostVal = 0;
+        let stockSellVal = 0;
+        const lowStock = [];
+        for (const st of state.stock) {
+          const q = Number(st.quantity) || 0;
+          const pp = Number(st.purchase_price) || 0;
+          const sp = Number(st.selling_price) || 0;
+          stockUnits += q;
+          stockCostVal += q * pp;
+          stockSellVal += q * sp;
+          if (q <= 2) lowStock.push(`${st.product} (${q})`);
+        }
+
+        let sanShopShare = 0;
+        let sanPropShare = 0;
+        for (const entry of state.sanwaliya_ledger) {
+          const share = Number(entry.share_amount) || 0;
+          if (entry.business_type === "Property Brokerage") {
+            sanPropShare += share;
+          } else {
+            sanShopShare += share;
+          }
+        }
+
+        document.getElementById("missingCostWarning").classList.toggle("hidden", !hasMissingCost);
+        document.getElementById("kpiGrossMargin").textContent = formatINR(totalGrossMargin);
+        document.getElementById("kpiSalesRevNote").textContent =
+          `Revenue: ${formatINR(totalRevenue)} • COGS: ${formatINR(totalCogs)}`;
+        document.getElementById("kpiExpenses").textContent = formatINR(totalExpenses);
+        document.getElementById("kpiUdhaarPending").textContent = formatINR(pendingUdhaar);
+        document.getElementById("kpiUdhaarNote").textContent =
+          `Total: ${formatINR(totalUdhaar)} • Paid: ${formatINR(totalUdhaarPaid)}`;
+        document.getElementById("kpiActiveRepairs").textContent = String(activeRepairs.length);
+        document.getElementById("kpiRepairEstNote").textContent =
+          `Est. Pipeline: ${formatINR(activeEstTotal)} (Not actual profit)`;
+
+        document.getElementById("dashStockUnits").textContent = String(stockUnits);
+        document.getElementById("dashStockItems").textContent = String(state.stock.length);
+        document.getElementById("dashStockCostVal").textContent = formatINR(stockCostVal);
+        document.getElementById("dashStockSellVal").textContent = formatINR(stockSellVal);
+        document.getElementById("dashLowStockList").textContent = lowStock.length
+          ? "Low stock (≤ 2): " + lowStock.join(", ")
+          : "No low-stock items (threshold ≤ 2 units).";
+
+        document.getElementById("dashSanShop").textContent = formatINR(sanShopShare);
+        document.getElementById("dashSanProp").textContent = formatINR(sanPropShare);
+      }
+
+      // =========================================================================
+      // MODULE 2: REPAIR MANAGEMENT
+      // =========================================================================
+      function updateRepairBalancePreview() {
+        const est = Math.max(0, Number(document.getElementById("repEstCost").value) || 0);
+        const adv = Math.max(0, Number(document.getElementById("repAdvance").value) || 0);
+        const bal = Math.max(0, est - adv);
+        document.getElementById("repBalancePreview").value = formatINR(bal);
+      }
+
+      document.getElementById("repEstCost").addEventListener("input", updateRepairBalancePreview);
+      document.getElementById("repAdvance").addEventListener("input", updateRepairBalancePreview);
+
+      document.getElementById("repairForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("repairSubmitBtn");
+        const customer_name = document.getElementById("repCustomer").value.trim();
+        const phone = document.getElementById("repPhone").value.trim();
+        const device = document.getElementById("repDevice").value.trim();
+        const problem = document.getElementById("repProblem").value.trim();
+        const repair_status = document.getElementById("repStatus").value;
+        const estimated_cost = Math.max(0, Number(document.getElementById("repEstCost").value) || 0);
+        const advance = Math.max(0, Number(document.getElementById("repAdvance").value) || 0);
+        const balance = Math.max(0, Number((estimated_cost - advance).toFixed(2)));
+
+        if (!customer_name || !phone || !device || !problem) {
+          showToast("Please fill all required repair fields.", "warn");
+          return;
+        }
+
+        setButtonBusy(btn, true);
+        try {
+          const { error } = await sb.from("repairs").insert([{
+            user_id: OWNER_UID,
+            customer_name,
+            phone,
+            device,
+            problem,
+            repair_status,
+            estimated_cost,
+            advance,
+            balance
+          }]);
+          if (error) throw error;
+          e.target.reset();
+          updateRepairBalancePreview();
+          showToast("Repair ticket added.");
+          await loadAllTables();
+        } catch (err) {
+          showToast("Error adding repair: " + err.message, "err");
+        } finally {
+          setButtonBusy(btn, false);
+        }
+      });
+
+      document.getElementById("repairSearch").addEventListener("input", renderRepairs);
+      document.getElementById("repairFilterStatus").addEventListener("change", renderRepairs);
+
+      function renderRepairs() {
+        const q = (document.getElementById("repairSearch").value || "").trim().toLowerCase();
+        const statusFilter = document.getElementById("repairFilterStatus").value;
+        const tbody = document.getElementById("repairsTbody");
+
+        const filtered = state.repairs.filter((r) => {
+          const matchesStatus = statusFilter === "ALL" || r.repair_status === statusFilter;
+          const hay = `${r.customer_name} ${r.phone} ${r.device} ${r.problem}`.toLowerCase();
+          const matchesQuery = !q || hay.includes(q);
+          return matchesStatus && matchesQuery;
+        });
+
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="8">No matching repair tickets found.</td></tr>`;
+          return;
+        }
+
+        const statuses = ["Pending", "In Progress", "Waiting for Parts", "Completed", "Delivered"];
+        tbody.innerHTML = filtered.map((r) => {
+          const opts = statuses.map((st) =>
+            `<option value="${escapeHtml(st)}" ${r.repair_status === st ? "selected" : ""}>${escapeHtml(st)}</option>`
+          ).join("");
+          return `
+            <tr>
+              <td>${escapeHtml(formatDate(r.created_at))}</td>
+              <td><strong>${escapeHtml(r.customer_name)}</strong><br /><span class="mono">${escapeHtml(r.phone)}</span></td>
+              <td><strong>${escapeHtml(r.device)}</strong><br />${escapeHtml(r.problem)}</td>
+              <td>
+                <select class="repair-status-select" data-id="${escapeHtml(r.id)}" style="min-height: 34px; padding: 4px 8px; border-radius: 6px; border: 1px solid #B7C3D6;">
+                  ${opts}
+                </select>
+              </td>
+              <td>${formatINR(r.estimated_cost)}</td>
+              <td>${formatINR(r.advance)}</td>
+              <td><strong>${formatINR(r.balance)}</strong></td>
+              <td>
+                <button type="button" class="btn btn-danger btn-sm repair-del-btn" data-id="${escapeHtml(r.id)}">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll(".repair-status-select").forEach((sel) => {
+          sel.addEventListener("change", async () => {
+            const id = sel.dataset.id;
+            const nextStatus = sel.value;
+            sel.disabled = true;
+            try {
+              const { error } = await sb
+                .from("repairs")
+                .update({ repair_status: nextStatus })
+                .eq("id", id)
+                .eq("user_id", OWNER_UID);
+              if (error) throw error;
+              showToast(`Status updated to ${nextStatus}.`);
+              await loadAllTables();
+            } catch (err) {
+              showToast("Failed to update status: " + err.message, "err");
+              sel.disabled = false;
+            }
+          });
+        });
+
+        tbody.querySelectorAll(".repair-del-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("Delete this repair ticket permanently?")) return;
+            setButtonBusy(btn, true, "...");
+            try {
+              const { error } = await sb
+                .from("repairs")
+                .delete()
+                .eq("id", btn.dataset.id)
+                .eq("user_id", OWNER_UID);
+              if (error) throw error;
+              showToast("Repair ticket deleted.");
+              await loadAllTables();
+            } catch (err) {
+              showToast("Failed to delete repair: " + err.message, "err");
+              setButtonBusy(btn, false);
+            }
+          });
+        });
+      }
+
+      // =========================================================================
+      // MODULE 3: SALES MANAGEMENT & GROSS MARGIN
+      // =========================================================================
+      function updateSaleMarginPreview() {
+        const qty = Math.max(0, Number(document.getElementById("saleQty").value) || 0);
+        const cp = Number(document.getElementById("saleCostPrice").value) || 0;
+        const sp = Number(document.getElementById("salePrice").value) || 0;
+        const margin = (sp - cp) * qty;
+        const rev = sp * qty;
+        const pct = rev > 0 ? ((margin / rev) * 100).toFixed(1) : "0.0";
+        document.getElementById("saleMarginPreview").value = `${formatINR(margin)} (${pct}%)`;
+      }
+
+      ["saleQty", "saleCostPrice", "salePrice"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateSaleMarginPreview);
+      });
+
+      document.getElementById("saleStockSelect").addEventListener("change", (e) => {
+        const stockId = e.target.value;
+        if (!stockId) return;
+        const item = state.stock.find((s) => String(s.id) === String(stockId));
+        if (item) {
+          document.getElementById("saleProduct").value = item.product;
+          document.getElementById("saleCostPrice").value = item.purchase_price ?? 0;
+          document.getElementById("salePrice").value = item.selling_price ?? 0;
+          updateSaleMarginPreview();
+        }
+      });
+
+      document.getElementById("saleForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("saleSubmitBtn");
+        const linkedStockId = document.getElementById("saleStockSelect").value;
+        const deductStock = document.getElementById("saleDeductStock").checked;
+        const product = document.getElementById("saleProduct").value.trim();
+        const quantity = Math.floor(Number(document.getElementById("saleQty").value) || 0);
+        const cost_price = Number(document.getElementById("saleCostPrice").value);
+        const sale_price = Number(document.getElementById("salePrice").value);
+
+        if (!product || quantity <= 0 || Number.isNaN(cost_price) || Number.isNaN(sale_price) || sale_price < 0) {
+          showToast("Enter valid product name, positive quantity, and valid prices.", "warn");
+          return;
+        }
+
+        setButtonBusy(btn, true);
+        try {
+          let linkedItem = null;
+          if (linkedStockId && deductStock) {
+            linkedItem = state.stock.find((s) => String(s.id) === String(linkedStockId));
+            if (!linkedItem) {
+              throw new Error("Linked stock item not found.");
+            }
+            const currentQty = Number(linkedItem.quantity) || 0;
+            if (currentQty < quantity) {
+              throw new Error(`Insufficient stock for ${linkedItem.product} (Available: ${currentQty}, Requested: ${quantity}).`);
+            }
+          }
+
+          const { error: saleErr } = await sb.from("sales").insert([{
+            user_id: OWNER_UID,
+            product,
+            quantity,
+            cost_price,
+            sale_price
+          }]);
+          if (saleErr) throw saleErr;
+
+          if (linkedItem) {
+            const nextQty = (Number(linkedItem.quantity) || 0) - quantity;
+            if (nextQty < 0) throw new Error("Negative stock prevented.");
+            const { error: stockErr } = await sb
+              .from("stock")
+              .update({ quantity: nextQty })
+              .eq("id", linkedItem.id)
+              .eq("user_id", OWNER_UID);
+            if (stockErr) throw stockErr;
+          }
+
+          e.target.reset();
+          document.getElementById("saleQty").value = "1";
+          updateSaleMarginPreview();
+          showToast("Sale recorded successfully.");
+          await loadAllTables();
+        } catch (err) {
+          showToast("Sale error: " + err.message, "err");
+        } finally {
+          setButtonBusy(btn, false);
+        }
+      });
+
+      function renderSales() {
+        const sel = document.getElementById("saleStockSelect");
+        const prevVal = sel.value;
+        sel.innerHTML = `<option value="">-- Manual Entry (No Stock Deduction) --</option>` +
+          state.stock.map((s) =>
+            `<option value="${escapeHtml(s.id)}">${escapeHtml(s.product)} (Qty: ${Number(s.quantity) || 0})</option>`
+          ).join("");
+        if (prevVal) sel.value = prevVal;
+
+        const tbody = document.getElementById("salesTbody");
+        if (!state.sales.length) {
+          tbody.innerHTML = `<tr><td colspan="8">No sales recorded yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = state.sales.map((s) => {
+          const qty = Number(s.quantity) || 0;
+          const cp = Number(s.cost_price) || 0;
+          const sp = Number(s.sale_price) || 0;
+          const totalSale = sp * qty;
+          const grossMargin = (sp - cp) * qty;
+          const missingCostBadge = cp <= 0 ? `<span class="badge badge-gold" title="Cost price missing/zero">Cost Missing</span>` : "";
+
+          return `
+            <tr>
+              <td>${escapeHtml(formatDate(s.created_at))}</td>
+              <td><strong>${escapeHtml(s.product)}</strong> ${missingCostBadge}</td>
+              <td>${qty}</td>
+              <td>${formatINR(cp)}</td>
+              <td>${formatINR(sp)}</td>
+              <td>${formatINR(totalSale)}</td>
+              <td><strong style="color: ${grossMargin >= 0 ? "var(--success)" : "var(--danger)"};">${formatINR(grossMargin)}</strong></td>
+              <td>
+                <button type="button" class="btn btn-danger btn-sm sale-del-btn" data-id="${escapeHtml(s.id)}">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll(".sale-del-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("Delete this sale record?")) return;
+            setButtonBusy(btn, true, "...");
+            try {
+              const { error } = await sb
+                .from("sales")
+                .delete()
+                .eq("id", btn.dataset.id)
+                .eq("user_id", OWNER_UID);
+              if (error) throw error;
+              showToast("Sale deleted.");
+              await loadAllTables();
+            } catch (err) {
+              showToast("Delete failed: " + err.message, "err");
+              setButtonBusy(btn, false);
+            }
+          });
+        });
+      }
+
+      // =========================================================================
+      // MODULE 4: STOCK MANAGEMENT (NO NEGATIVE STOCK)
+      // =========================================================================
+      document.getElementById("stockForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("stockSubmitBtn");
+        const product = document.getElementById("stockProduct").value.trim();
+        const quantity = Math.floor(Number(document.getElementById("stockQty").value) || 0);
+        const purchase_price = Math.max(0, Number(document.getElementById("stockPurchasePrice").value) || 0);
+        const selling_price = Math.max(0, Number(document.getElementById("stockSellingPrice").value) || 0);
+
+        if (!product || quantity < 0) {
+          showToast("Enter a valid product name and non-negative quantity.", "warn");
+          return;
+        }
+
+        setButtonBusy(btn, true);
+        try {
+          const { error } = await sb.from("stock").insert([{
+            user_id: OWNER_UID,
+            product,
+            quantity,
+            purchase_price,
+            selling_price
+          }]);
+          if (error) throw error;
+          e.target.reset();
+          showToast("Stock item added.");
+          await loadAllTables();
+        } catch (err) {
+          showToast("Stock error: " + err.message, "err");
+        } finally {
+          setButtonBusy(btn, false);
+        }
+      });
+
+      function renderStock() {
+        const tbody = document.getElementById("stockTbody");
+        if (!state.stock.length) {
+          tbody.innerHTML = `<tr><td colspan="5">No stock items added yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = state.stock.map((st) => {
+          const q = Number(st.quantity) || 0;
+          return `
+            <tr>
+              <td><strong>${escapeHtml(st.product)}</strong></td>
+              <td><span class="badge ${q <= 2 ? "badge-gold" : "badge-ok"}">${q} units</span></td>
+              <td>${formatINR(st.purchase_price)}</td>
+              <td>${formatINR(st.selling_price)}</td>
+              <td>
+                <div class="row-actions">
+                  <input type="number" min="1" step="1" value="1" class="adj-delta-input" data-id="${escapeHtml(st.id)}" style="width: 72px; min-height: 36px; padding: 4px 8px; border-radius: 6px; border: 1px solid #B7C3D6;" />
+                  <button type="button" class="btn btn-primary btn-sm stock-adj-btn" data-id="${escapeHtml(st.id)}" data-dir="1">+ Add</button>
+                  <button type="button" class="btn btn-outline btn-sm stock-adj-btn" data-id="${escapeHtml(st.id)}" data-dir="-1">- Deduct</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll(".stock-adj-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.dataset.id;
+            const dir = Number(btn.dataset.dir);
+            const row = btn.closest("tr");
+            const deltaInput = row.querySelector(".adj-delta-input");
+            const deltaAmt = Math.floor(Number(deltaInput.value) || 0);
+
+            if (deltaAmt <= 0) {
+              showToast("Enter a positive adjustment number.", "warn");
+              return;
+            }
+
+            const item = state.stock.find((s) => String(s.id) === String(id));
+            if (!item) return;
+
+            const currentQty = Number(item.quantity) || 0;
+            const nextQty = currentQty + (dir * deltaAmt);
+
+            if (nextQty < 0) {
+              showToast(`Blocked: Stock cannot go below 0 (Current: ${currentQty}, Requested deduction: ${deltaAmt}).`, "err");
+              return;
+            }
+
+            setButtonBusy(btn, true, "...");
+            try {
+              const { error } = await sb
+                .from("stock")
+                .update({ quantity: nextQty })
+                .eq("id", id)
+                .eq("user_id", OWNER_UID);
+              if (error) throw error;
+              showToast(`Stock updated to ${nextQty} units.`);
+              await loadAllTables();
+            } catch (err) {
+              showToast("Stock adjustment failed: " + err.message, "err");
+              setButtonBusy(btn, false);
+            }
+          });
+        });
+      }
+
+      // =========================================================================
+      // MODULE 5: UDHAAR & PARTIAL PAYMENTS (PREVENT OVERPAYMENT)
+      // =========================================================================
+      document.getElementById("debtForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("debtSubmitBtn");
+        const customer_name = document.getElementById("debtCustomer").value.trim();
+        const phone = document.getElementById("debtPhone").value.trim();
+        const amount = Number(document.getElementById("debtAmount").value) || 0;
+        const paid = Math.max(0, Number(document.getElementById("debtPaid").value) || 0);
+
+        if (!customer_name || !phone || amount <= 0) {
+          showToast("Enter customer name, phone, and positive udhaar amount.", "warn");
+          return;
+        }
+        if (paid > amount + 1e-9) {
+          showToast("Initial paid amount cannot exceed total udhaar amount.", "err");
+          return;
+        }
+
+        setButtonBusy(btn, true);
+        try {
+          const { error } = await sb.from("debts").insert([{
+            user_id: OWNER_UID,
+            customer_name,
+            phone,
+            amount,
+            paid
+          }]);
+          if (error) throw error;
+          e.target.reset();
+          showToast("Udhaar customer account added.");
+          await loadAllTables();
+        } catch (err) {
+          showToast("Error adding udhaar: " + err.message, "err");
+        } finally {
+          setButtonBusy(btn, false);
+        }
+      });
+
+      function updatePaymentPendingInfo() {
+        const debtId = document.getElementById("paymentDebtSelect").value;
+        const d = state.debts.find((x) => String(x.id) === String(debtId));
+        if (!d) {
+          document.getElementById("paymentPendingInfo").value = "₹0.00";
+          return;
+        }
+        const pending = Math.max(0, (Number(d.amount) || 0) - (Number(d.paid) || 0));
+        document.getElementById("paymentPendingInfo").value = formatINR(pending);
+      }
+
+      document.getElementById("paymentDebtSelect").addEventListener("change", updatePaymentPendingInfo);
+
+      document.getElementById("debtPaymentForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("debtPaymentSubmitBtn");
+        const debtId = document.getElementById("paymentDebtSelect").value;
+        const paymentAmt = Number(document.getElementById("paymentAmountInput").value) || 0;
+
+        if (!debtId) {
+          showToast("Select a udhaar account first.", "warn");
+          return;
+        }
+        if (paymentAmt <= 0) {
+          showToast("Payment amount must be greater than zero.", "warn");
+          return;
+        }
+
+        const debt = state.debts.find((x) => String(x.id) === String(debtId));
+        if (!debt) {
+          showToast("Selected udhaar account not found.", "err");
+          return;
+        }
+
+        const totalAmt = Number(debt.amount) || 0;
+        const currentPaid = Number(debt.paid) || 0;
+        const pending = Math.max(0, Number((totalAmt - currentPaid).toFixed(2)));
+
+        if (paymentAmt > pending + 1e-9) {
+          showToast(`Overpayment blocked: Pending balance is only ${formatINR(pending)}.`, "err");
+          return;
+        }
+
+        const nextPaid = Number((currentPaid + paymentAmt).toFixed(2));
+
+        setButtonBusy(btn, true);
+        try {
+          const { error: updErr } = await sb
+            .from("debts")
+            .update({ paid: nextPaid })
+            .eq("id", debt.id)
+            .eq("user_id", OWNER_UID);
+          if (updErr) throw updErr;
+
+          const { error: payErr } = await sb
+            .from("debt_payments")
+            .insert([{
+              user_id: OWNER_UID,
+              debt_id: debt.id,
+              amount: paymentAmt
+            }]);
+          if (payErr) throw payErr;
+
+          document.getElementById("paymentAmountInput").value = "";
+          showToast(`Recorded ${formatINR(paymentAmt)} payment from ${debt.customer_name}.`);
+          await loadAllTables();
+        } catch (err) {
+          showToast("Payment error: " + err.message, "err");
+        } finally {
+          setButtonBusy(btn, false);
+        }
+      });
+
+      function renderUdhaar() {
+        const sel = document.getElementById("paymentDebtSelect");
+        const prev = sel.value;
+        const pendingDebts = state.debts.filter((d) => (Number(d.amount) || 0) - (Number(d.paid) || 0) > 0.009);
+
+        sel.innerHTML = `<option value="">-- Select customer with pending balance --</option>` +
+          pendingDebts.map((d) => {
+            const pend = Math.max(0, (Number(d.amount) || 0) - (Number(d.paid) || 0));
+            return `<option value="${escapeHtml(d.id)}">${escapeHtml(d.customer_name)} (Pending: ${formatINR(pend)})</option>`;
+          }).join("");
+        if (prev) sel.value = prev;
+        updatePaymentPendingInfo();
+
+        const tbody = document.getElementById("debtsTbody");
+        if (!state.debts.length) {
+          tbody.innerHTML = `<tr><td colspan="7">No udhaar accounts recorded.</td></tr>`;
+        } else {
+          tbody.innerHTML = state.debts.map((d) => {
+            const amt = Number(d.amount) || 0;
+            const paid = Number(d.paid) || 0;
+            const pend = Math.max(0, amt - paid);
+            return `
+              <tr>
+                <td>${escapeHtml(formatDate(d.created_at))}</td>
+                <td><strong>${escapeHtml(d.customer_name)}</strong></td>
+                <td class="mono">${escapeHtml(d.phone)}</td>
+                <td>${formatINR(amt)}</td>
+                <td>${formatINR(paid)}</td>
+                <td><span class="badge ${pend > 0 ? "badge-err" : "badge-ok"}">${formatINR(pend)}</span></td>
+                <td>
+                  ${pend > 0
+                    ? `<button type="button" class="btn btn-gold btn-sm quick-pay-btn" data-id="${escapeHtml(d.id)}">Pay</button>`
+                    : `<span class="badge badge-ok">Settled</span>`
+                  }
+                </td>
+              </tr>
+            `;
+          }).join("");
+
+          tbody.querySelectorAll(".quick-pay-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              document.getElementById("paymentDebtSelect").value = btn.dataset.id;
+              updatePaymentPendingInfo();
+              document.getElementById("paymentAmountInput").focus();
+            });
+          });
+        }
+
+        const debtMap = Object.fromEntries(state.debts.map((d) => [String(d.id), d.customer_name]));
+        const payTbody = document.getElementById("debtPaymentsTbody");
+        if (!state.debt_payments.length) {
+          payTbody.innerHTML = `<tr><td colspan="3">No partial payments recorded yet.</td></tr>`;
+        } else {
+          payTbody.innerHTML = state.debt_payments.map((p) => `
+            <tr>
+              <td>${escapeHtml(formatDate(p.created_at))}</td>
+              <td><strong>${escapeHtml(debtMap[String(p.debt_id)] || "Udhaar Account")}</strong></td>
+              <td><strong>${formatINR(p.amount)}</strong></td>
+            </tr>
+          `).join("");
+        }
+      }
+
+      // =========================================================================
+      // MODULE 6: EXPENSES
+      // =========================================================================
+      document.getElementById("expenseForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("expenseSubmitBtn");
+        const description = document.getElementById("expenseDesc").value.trim();
+        const amount = Number(document.getElementById("expenseAmount").value) || 0;
+
+        if (!description || amount <= 0) {
+          showToast("Enter expense description and positive amount.", "warn");
+          return;
+        }
+
+        setButtonBusy(btn, true);
+        try {
+          const { error } = await sb.from("expenses").insert([{
+            user_id: OWNER_UID,
+            description,
+            amount
+          }]);
+          if (error) throw error;
+          e.target.reset();
+          showToast("Expense recorded.");
+          await loadAllTables();
+        } catch (err) {
+          showToast("Expense error: " + err.message, "err");
+        } finally {
+          setButtonBusy(btn, false);
+        }
+      });
+
+      function renderExpenses() {
+        const tbody = document.getElementById("expensesTbody");
+        if (!state.expenses.length) {
+          tbody.innerHTML = `<tr><td colspan="4">No expenses recorded yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = state.expenses.map((ex) => `
+          <tr>
+            <td>${escapeHtml(formatDate(ex.created_at))}</td>
+            <td>${escapeHtml(ex.description)}</td>
+            <td><strong>${formatINR(ex.amount)}</strong></td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm exp-del-btn" data-id="${escapeHtml(ex.id)}">Delete</button>
+            </td>
+          </tr>
+        `).join("");
+
+        tbody.querySelectorAll(".exp-del-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("Delete this expense entry?")) return;
+            setButtonBusy(btn, true, "...");
+            try {
+              const { error } = await sb
+                .from("expenses")
+                .delete()
+                .eq("id", btn.dataset.id)
+                .eq("user_id", OWNER_UID);
+              if (error) throw error;
+              showToast("Expense deleted.");
+              await loadAllTables();
+            } catch (err) {
+              showToast("Delete failed: " + err.message, "err");
+              setButtonBusy(btn, false);
+            }
+          });
+        });
+      }
+
+      // =========================================================================
+      // MODULE 7: SANWALIYA SETH JI LEDGER (EXACT 2% OF VERIFIED NET PROFIT)
+      // =========================================================================
+      function updateSanSharePreview() {
+        const profit = Number(document.getElementById("sanVerifiedProfit").value) || 0;
+        const share = Number((profit * 0.02).toFixed(2));
+        document.getElementById("sanSharePreview").value = formatINR(share);
+      }
+
+      document.getElementById("sanVerifiedProfit").addEventListener("input", updateSanSharePreview);
+
+      document.querySelectorAll(".tab-pill[data-san-filter]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          sanFilter = pill.dataset.sanFilter;
+          document.querySelectorAll(".tab-pill[data-san-filter]").forEach((p) => {
+            p.classList.toggle("active", p.dataset.sanFilter === sanFilter);
+          });
+          renderSanwaliya();
+        });
+      });
+
+      document.getElementById("sanwaliyaForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("sanSubmitBtn");
+        const business_type = document.getElementById("sanBusinessType").value;
+        const rawProfit = document.getElementById("sanVerifiedProfit").value;
+        const profit = Number(rawProfit);
+
+        if (rawProfit === "" || !Number.isFinite(profit)) {
+          showToast("Enter a valid manually verified net profit amount.", "warn");
+          return;
+        }
+
+        // Strictly 2% of manually verified NET PROFIT
+        const share_amount = Number((profit * 0.02).toFixed(2));
+
+        setButtonBusy(btn, true);
+        try {
+          const { error } = await sb.from("sanwaliya_ledger").insert([{
+            user_id: OWNER_UID,
+            business_type,
+            profit,
+            share_amount
+          }]);
+          if (error) throw error;
+          e.target.reset();
+          updateSanSharePreview();
+          showToast(`Saved ${business_type} entry (2% share: ${formatINR(share_amount)}).`);
+          await loadAllTables();
+        } catch (err) {
+          showToast("Sanwaliya ledger error: " + err.message, "err");
+        } finally {
+          setButtonBusy(btn, false);
+        }
+      });
+
+      function renderSanwaliya() {
+        const tbody = document.getElementById("sanwaliyaTbody");
+        const rows = state.sanwaliya_ledger.filter((r) =>
+          sanFilter === "ALL" ? true : r.business_type === sanFilter
+        );
+
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="5">No Sanwaliya Seth Ji entries for this filter.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = rows.map((r) => `
+          <tr>
+            <td>${escapeHtml(formatDate(r.created_at))}</td>
+            <td><span class="badge ${r.business_type === "Property Brokerage" ? "badge-gold" : "badge-navy"}">${escapeHtml(r.business_type)}</span></td>
+            <td>${formatINR(r.profit)}</td>
+            <td><strong>${formatINR(r.share_amount)}</strong></td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm san-del-btn" data-id="${escapeHtml(r.id)}">Delete</button>
+            </td>
+          </tr>
+        `).join("");
+
+        tbody.querySelectorAll(".san-del-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("Delete this Sanwaliya ledger entry?")) return;
+            setButtonBusy(btn, true, "...");
+            try {
+              const { error } = await sb
+                .from("sanwaliya_ledger")
+                .delete()
+                .eq("id", btn.dataset.id)
+                .eq("user_id", OWNER_UID);
+              if (error) throw error;
+              showToast("Entry deleted.");
+              await loadAllTables();
+            } catch (err) {
+              showToast("Delete failed: " + err.message, "err");
+              setButtonBusy(btn, false);
+            }
+          });
+        });
+      }
+
+      // =========================================================================
+      // MODULE 8: PAGINATED JSON BACKUP & VALIDATED DEDUPLICATED RESTORE
+      // =========================================================================
+      document.getElementById("exportBackupBtn").addEventListener("click", async () => {
+        const btn = document.getElementById("exportBackupBtn");
+        const statusEl = document.getElementById("exportStatus");
+        setButtonBusy(btn, true, "Exporting...");
+        statusEl.textContent = "Fetching paginated records across all 7 tables...";
+
+        try {
+          const exportedData = {};
+          let totalCount = 0;
+
+          for (const tbl of ALL_TABLES) {
+            const rows = await fetchAllRowsPaginated(tbl, 500);
+            exportedData[tbl] = rows;
+            totalCount += rows.length;
+          }
+
+          const payload = {
+            app: "TICK AND TOUCH",
+            location: "Mohan Road, Buddheswar, Lucknow",
+            schema_version: 1,
+            exported_at: new Date().toISOString(),
+            owner_uid: OWNER_UID,
+            total_records: totalCount,
+            data: exportedData
+          };
+
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          const stamp = new Date().toISOString().slice(0, 10);
+          a.href = url;
+          a.download = `tick-and-touch-backup-${stamp}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+
+          statusEl.textContent = `Exported ${totalCount} records across all 7 tables.`;
+          showToast(`Backup downloaded (${totalCount} records).`);
+        } catch (err) {
+          statusEl.textContent = "Export failed: " + err.message;
+          showToast("Export failed: " + err.message, "err");
+        } finally {
+          setButtonBusy(btn, false);
+        }
+      });
+
+      function validateBackupStructure(parsed) {
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          throw new Error("Invalid JSON root object.");
+        }
+        if (!parsed.data || typeof parsed.data !== "object" || Array.isArray(parsed.data)) {
+          throw new Error("Missing 'data' object in backup file.");
+        }
+
+        const sanitizedByTable = {};
+        let totalValid = 0;
+        let skippedDupesInFile = 0;
+        let skippedExistingInDb = 0;
+
+        for (const tbl of ALL_TABLES) {
+          if (!Array.isArray(parsed.data[tbl])) {
+            throw new Error(`Backup is missing required table array: '${tbl}'.`);
+          }
+
+          const existingIds = new Set((state[tbl] || []).map((r) => String(r.id)));
+          const seenInFile = new Set();
+          const cleanRows = [];
+
+          for (const rawRow of parsed.data[tbl]) {
+            if (!rawRow || typeof rawRow !== "object" || Array.isArray(rawRow)) {
+              throw new Error(`Invalid row entry inside table '${tbl}'.`);
+            }
+
+            if (rawRow.id !== undefined && rawRow.id !== null) {
+              const idStr = String(rawRow.id);
+              if (seenInFile.has(idStr)) {
+                skippedDupesInFile++;
+                continue;
+              }
+              seenInFile.add(idStr);
+
+              if (existingIds.has(idStr)) {
+                skippedExistingInDb++;
+                continue;
+              }
+            }
+
+            const rowCopy = { ...rawRow, user_id: OWNER_UID };
+            cleanRows.push(rowCopy);
+            totalValid++;
+          }
+
+          sanitizedByTable[tbl] = cleanRows;
+        }
+
+        return {
+          sanitizedByTable,
+          totalValid,
+          skippedDupesInFile,
+          skippedExistingInDb
+        };
+      }
+
+      document.getElementById("backupFileInput").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        const previewEl = document.getElementById("restorePreview");
+        const restoreBtn = document.getElementById("restoreBackupBtn");
+        pendingRestorePayload = null;
+        restoreBtn.disabled = true;
+
+        if (!file) {
+          previewEl.classList.add("hidden");
+          return;
+        }
+
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const validated = validateBackupStructure(parsed);
+          pendingRestorePayload = validated;
+
+          previewEl.className = "alert alert-ok";
+          previewEl.innerHTML = `
+            <strong>Backup Validated:</strong><br />
+            New records ready to insert: <strong>${validated.totalValid}</strong><br />
+            Skipped (already in DB): <strong>${validated.skippedExistingInDb}</strong><br />
+            Skipped (duplicates inside file): <strong>${validated.skippedDupesInFile}</strong>
+          `;
+          previewEl.classList.remove("hidden");
+          restoreBtn.disabled = validated.totalValid === 0;
+        } catch (err) {
+          previewEl.className = "alert alert-err";
+          previewEl.textContent = "Backup validation failed: " + err.message;
+          previewEl.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("restoreBackupBtn").addEventListener("click", async () => {
+        if (!pendingRestorePayload || pendingRestorePayload.totalValid === 0) return;
+        const btn = document.getElementById("restoreBackupBtn");
+        setButtonBusy(btn, true, "Restoring...");
+
+        try {
+          let insertedCount = 0;
+          // Insert in dependency-friendly order (debts before debt_payments)
+          const orderedTables = [
+            "repairs",
+            "sales",
+            "stock",
+            "debts",
+            "debt_payments",
+            "expenses",
+            "sanwaliya_ledger"
+          ];
+
+          for (const tbl of orderedTables) {
+            const rows = pendingRestorePayload.sanitizedByTable[tbl] || [];
+            if (!rows.length) continue;
+
+            const chunkSize = 200;
+            for (let i = 0; i < rows.length; i += chunkSize) {
+              const chunk = rows.slice(i, i + chunkSize);
+              const { error } = await sb.from(tbl).insert(chunk);
+              if (error) {
+                throw new Error(`Failed restoring '${tbl}': ${error.message}`);
+              }
+              insertedCount += chunk.length;
+            }
+          }
+
+          showToast(`Restore complete: ${insertedCount} new records inserted.`);
+          pendingRestorePayload = null;
+          document.getElementById("backupFileInput").value = "";
+          document.getElementById("restoreBackupBtn").disabled = true;
+          document.getElementById("restorePreview").classList.add("hidden");
+          await loadAllTables();
+        } catch (err) {
+          showToast("Restore failed: " + err.message, "err");
+        } finally {
+          setButtonBusy(btn, false);
+        }
+      });
+
+      // =========================================================================
+      // INITIALIZATION
+      // =========================================================================
+      window.addEventListener("DOMContentLoaded", async () => {
+        const savedKey = localStorage.getItem(STORAGE_ANON_KEY);
+        if (savedKey) {
+          document.getElementById("supabaseAnonKeyInput").value = savedKey;
+          try {
+            initSupabaseClient(savedKey);
+            const { data, error } = await sb.auth.getSession();
+            if (!error && data && data.session) {
+              await enforceOwnerSession(data.session);
+            }
+            sb.auth.onAuthStateChange(async (_event, session) => {
+              await enforceOwnerSession(session);
+            });
+          } catch (err) {
+            showAuthError(err.message);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
