@@ -1,0 +1,978 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TICK AND TOUCH — Repair Services, Mobile Accessories &amp; Watches | Lucknow</title>
+  <meta name="description" content="TICK AND TOUCH at Mohan Road, Buddheswar, Lucknow. Mobile Repairing, Watch Repairing, Laptop Repairing, LCD Repairing, Home Theatre Repairing, Mobile Accessories and New Watches." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond (Luxury Serif) & Inter (Clean UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#07111E',
+              900: '#0B192C',
+              800: '#112240',
+              700: '#1B3358',
+            },
+            gold: {
+              300: '#E5CE9B',
+              400: '#D4AF37',
+              500: '#C9A86A',
+              600: '#A98749',
+            },
+            ivory: {
+              50: '#FDFCFA',
+              100: '#FAF8F5',
+              200: '#F2EDE4',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            'luxury': '0 14px 34px -12px rgba(11, 25, 44, 0.14)',
+            'gold-glow': '0 10px 25px -8px rgba(201, 168, 106, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle precision pattern for luxury navy accents */
+    .navy-grid-bg {
+      background-color: #0B192C;
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(201, 168, 106, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(27, 51, 88, 0.55), transparent 50%);
+    }
+
+    /* Prevent horizontal overflow on small Android viewports */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Offset anchor targets cleanly below sticky header */
+    section[id] {
+      scroll-margin-top: 76px;
+    }
+  </style>
+</head>
+<body class="bg-ivory-100 text-navy-900 font-sans antialiased selection:bg-gold-500/25 selection:text-navy-950">
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full bg-navy-900/95 backdrop-blur-md border-b border-gold-500/25 text-ivory-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#home" class="flex items-center gap-3 min-w-0 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-navy-800 border border-gold-500/50 flex items-center justify-center shrink-0 text-gold-500">
+          <!-- Bespoke Watch & Precision Mark SVG -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="6" />
+            <polyline points="12 9 12 12 14.2 13.4" />
+            <path d="M9 6.5L9.6 3h4.8l.6 3.5" />
+            <path d="M9 17.5L9.6 21h4.8l.6-3.5" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <span class="block font-serif text-lg sm:text-xl font-bold tracking-wider text-ivory-50 truncate">
+            TICK AND TOUCH
+          </span>
+          <span class="block text-[11px] tracking-widest uppercase text-gold-500 truncate">
+            Buddheswar, Lucknow
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 text-sm font-medium text-ivory-100/90">
+        <a href="#home" class="hover:text-gold-400 transition-colors py-2">Home</a>
+        <a href="#services" class="hover:text-gold-400 transition-colors py-2">Services</a>
+        <a href="#products" class="hover:text-gold-400 transition-colors py-2">Products</a>
+        <a href="#booking" class="hover:text-gold-400 transition-colors py-2">Repair Booking</a>
+        <a href="#about" class="hover:text-gold-400 transition-colors py-2">About</a>
+        <a href="#contact" class="hover:text-gold-400 transition-colors py-2">Contact</a>
+      </nav>
+
+      <!-- Quick Call Action + Mobile Drawer Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="tel:+918707678227"
+          class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-xs sm:text-sm px-3.5 py-2.5 transition shadow-gold-glow"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>8707678227</span>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl bg-navy-800 border border-gold-500/35 text-gold-400 hover:bg-navy-700 active:scale-95 transition"
+        >
+          <svg id="menu-open-icon" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <svg id="menu-close-icon" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden bg-navy-950 border-t border-gold-500/20 px-4 py-4 space-y-1">
+      <a href="#home" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-medium text-ivory-50 hover:bg-navy-800 hover:text-gold-400 transition">Home</a>
+      <a href="#services" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-medium text-ivory-50 hover:bg-navy-800 hover:text-gold-400 transition">Services</a>
+      <a href="#products" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-medium text-ivory-50 hover:bg-navy-800 hover:text-gold-400 transition">Products</a>
+      <a href="#booking" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-medium text-ivory-50 hover:bg-navy-800 hover:text-gold-400 transition">Repair Booking</a>
+      <a href="#about" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-medium text-ivory-50 hover:bg-navy-800 hover:text-gold-400 transition">About</a>
+      <a href="#contact" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-medium text-ivory-50 hover:bg-navy-800 hover:text-gold-400 transition">Contact</a>
+      <div class="pt-2">
+        <a href="tel:+918707678227" class="flex items-center justify-center gap-2 w-full rounded-xl bg-gold-500 text-navy-950 font-semibold py-3 px-4 text-sm">
+          <span>Call Now: 8707678227</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION (HOME) -->
+    <section id="home" class="navy-grid-bg text-ivory-50 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-gold-500/20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Column: Brand Message & Primary CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full bg-navy-800/90 border border-gold-500/40 px-4 py-1.5 text-xs sm:text-sm text-gold-300 tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+              <span>Mohan Road, Buddheswar, Lucknow</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-ivory-50">
+              Precision Care for Your <span class="text-gold-400">Devices &amp; Timepieces</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-ivory-100/85 leading-relaxed max-w-2xl">
+              Welcome to <strong class="font-semibold text-ivory-50">TICK AND TOUCH</strong>. We provide dedicated repair services for mobiles, watches, laptops, LCD screens, and home theatres, along with a curated selection of mobile accessories and new watches in Buddheswar, Lucknow.
+            </p>
+
+            <!-- Primary Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+              <a
+                href="#booking"
+                class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 active:scale-[0.99] text-navy-950 font-semibold text-base px-6 py-3.5 transition shadow-gold-glow"
+              >
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                <span>Book via WhatsApp</span>
+              </a>
+
+              <a
+                href="tel:+918707678227"
+                class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 active:scale-[0.99] text-ivory-50 border border-gold-500/45 font-semibold text-base px-6 py-3.5 transition"
+              >
+                <svg class="w-5 h-5 text-gold-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>Call 8707678227</span>
+              </a>
+            </div>
+
+            <!-- Quick Overview Tags -->
+            <div class="pt-2 flex flex-wrap gap-2 text-xs text-ivory-100/80">
+              <span class="rounded-lg bg-navy-800/80 border border-ivory-50/10 px-3 py-1.5">Mobile &amp; Laptop Repair</span>
+              <span class="rounded-lg bg-navy-800/80 border border-ivory-50/10 px-3 py-1.5">Watch Repair &amp; New Watches</span>
+              <span class="rounded-lg bg-navy-800/80 border border-ivory-50/10 px-3 py-1.5">LCD &amp; Home Theatre Repair</span>
+              <span class="rounded-lg bg-navy-800/80 border border-ivory-50/10 px-3 py-1.5">Mobile Accessories</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Store Location & Direct Access Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-navy-800/90 border border-gold-500/35 p-6 sm:p-7 shadow-luxury space-y-5">
+              <div class="flex items-start justify-between gap-4 border-b border-gold-500/20 pb-4">
+                <div>
+                  <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Store Location</p>
+                  <h2 class="font-serif text-2xl font-bold text-ivory-50 mt-1">TICK AND TOUCH</h2>
+                </div>
+                <span class="inline-flex items-center rounded-lg bg-navy-900 border border-gold-500/30 px-2.5 py-1 text-xs font-medium text-gold-300">
+                  Lucknow
+                </span>
+              </div>
+
+              <div class="space-y-4 text-sm text-ivory-100/90">
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-gold-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <div>
+                    <p class="font-medium text-ivory-50">Address</p>
+                    <p class="text-ivory-100/75 mt-0.5">Mohan Road, Buddheswar, Lucknow</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-gold-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <div>
+                    <p class="font-medium text-ivory-50">Phone / WhatsApp</p>
+                    <a href="tel:+918707678227" class="text-gold-400 hover:text-gold-300 font-semibold mt-0.5 inline-block">8707678227</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Mohan+Road,+Buddheswar,+Lucknow"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 hover:bg-navy-950 text-ivory-50 border border-gold-500/35 px-4 py-3 text-sm font-medium transition"
+                >
+                  <svg class="w-4 h-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                    <line x1="9" y1="3" x2="9" y2="18" />
+                    <line x1="15" y1="6" x2="15" y2="21" />
+                  </svg>
+                  <span>Google Maps</span>
+                </a>
+                <a
+                  href="https://wa.me/918707678227?text=Hello%20TICK%20AND%20TOUCH%2C%20I%20would%20like%20to%20inquire%20at%20your%20Mohan%20Road%2C%20Buddheswar%20store."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 text-gold-300 border border-gold-500/45 px-4 py-3 text-sm font-medium transition"
+                >
+                  <span>Direct WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICES SECTION -->
+    <section id="services" class="py-16 sm:py-20 bg-ivory-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Heading -->
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-gold-600">Our Services</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mt-1.5">
+            Dedicated Repair &amp; Servicing
+          </h2>
+          <p class="text-navy-800/80 text-base sm:text-lg mt-3 leading-relaxed">
+            Careful diagnostics and component repair across everyday electronics and timepieces at our Mohan Road, Buddheswar shop.
+          </p>
+        </div>
+
+        <!-- 5 Repair Service Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Mobile Repairing -->
+          <article class="rounded-2xl bg-white border border-navy-900/10 hover:border-gold-500/60 p-6 sm:p-7 shadow-luxury transition flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-navy-900">Mobile Repairing</h3>
+              <p class="text-navy-800/80 text-sm sm:text-base mt-2.5 leading-relaxed">
+                Support for cracked or unresponsive displays, charging ports, battery replacement, speaker or microphone faults, and general smartphone troubleshooting.
+              </p>
+            </div>
+            <div class="pt-5 mt-5 border-t border-navy-900/10">
+              <button
+                type="button"
+                data-service-select="Mobile Repairing"
+                class="book-service-btn inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:text-gold-600 transition"
+              >
+                <span>Book Mobile Repair</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Watch Repairing -->
+          <article class="rounded-2xl bg-white border border-navy-900/10 hover:border-gold-500/60 p-6 sm:p-7 shadow-luxury transition flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="6" />
+                  <polyline points="12 9 12 12 14 13.5" />
+                  <path d="M9 6.5L9.5 3h5l.5 3.5" />
+                  <path d="M9 17.5L9.5 21h5l.5-3.5" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-navy-900">Watch Repairing</h3>
+              <p class="text-navy-800/80 text-sm sm:text-base mt-2.5 leading-relaxed">
+                Cell replacement, strap and buckle adjustments, glass or crown servicing, and movement inspection for analog, quartz, and everyday wristwatches.
+              </p>
+            </div>
+            <div class="pt-5 mt-5 border-t border-navy-900/10">
+              <button
+                type="button"
+                data-service-select="Watch Repairing"
+                class="book-service-btn inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:text-gold-600 transition"
+              >
+                <span>Book Watch Repair</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Laptop Repairing -->
+          <article class="rounded-2xl bg-white border border-navy-900/10 hover:border-gold-500/60 p-6 sm:p-7 shadow-luxury transition flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="12" rx="2" ry="2" />
+                  <line x1="2" y1="20" x2="22" y2="20" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-navy-900">Laptop Repairing</h3>
+              <p class="text-navy-800/80 text-sm sm:text-base mt-2.5 leading-relaxed">
+                Assistance with laptop display panels, keyboards, trackpads, charging jacks, batteries, storage/memory upgrades, and operating system or performance issues.
+              </p>
+            </div>
+            <div class="pt-5 mt-5 border-t border-navy-900/10">
+              <button
+                type="button"
+                data-service-select="Laptop Repairing"
+                class="book-service-btn inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:text-gold-600 transition"
+              >
+                <span>Book Laptop Repair</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- LCD Repairing -->
+          <article class="rounded-2xl bg-white border border-navy-900/10 hover:border-gold-500/60 p-6 sm:p-7 shadow-luxury transition flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-navy-900">LCD Repairing</h3>
+              <p class="text-navy-800/80 text-sm sm:text-base mt-2.5 leading-relaxed">
+                Fault finding and repair for LCD/LED display screens experiencing no-picture symptoms, power supply faults, HDMI/input issues, or backlight problems.
+              </p>
+            </div>
+            <div class="pt-5 mt-5 border-t border-navy-900/10">
+              <button
+                type="button"
+                data-service-select="LCD Repairing"
+                class="book-service-btn inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:text-gold-600 transition"
+              >
+                <span>Book LCD Repair</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Home Theatre Repairing -->
+          <article class="rounded-2xl bg-white border border-navy-900/10 hover:border-gold-500/60 p-6 sm:p-7 shadow-luxury transition flex flex-col justify-between md:col-span-2 lg:col-span-2">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+              <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="2" width="16" height="20" rx="2" />
+                  <circle cx="12" cy="14" r="4" />
+                  <line x1="12" y1="6" x2="12.01" y2="6" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-navy-900">Home Theatre Repairing</h3>
+                <p class="text-navy-800/80 text-sm sm:text-base mt-2 leading-relaxed max-w-2xl">
+                  Service for home theatre audio systems and speakers addressing distortion, channel cutouts, amplifier board faults, power issues, and cable or connectivity problems.
+                </p>
+              </div>
+            </div>
+            <div class="pt-5 mt-5 border-t border-navy-900/10 flex items-center justify-between flex-wrap gap-3">
+              <span class="text-xs text-navy-800/70">Available at Mohan Road, Buddheswar, Lucknow</span>
+              <button
+                type="button"
+                data-service-select="Home Theatre Repairing"
+                class="book-service-btn inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:text-gold-600 transition"
+              >
+                <span>Book Home Theatre Repair</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PRODUCTS SECTION (MOBILE ACCESSORIES & NEW WATCHES) -->
+    <section id="products" class="py-16 sm:py-20 bg-ivory-200/70 border-y border-navy-900/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-gold-600">In-Store Selection</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mt-1.5">
+            Mobile Accessories &amp; New Watches
+          </h2>
+          <p class="text-navy-800/80 text-base sm:text-lg mt-3 leading-relaxed">
+            Explore current models and accessories directly at our store in Mohan Road, Buddheswar, Lucknow, or message us on WhatsApp to check availability for your model.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+          <!-- Mobile Accessories Card -->
+          <div class="rounded-2xl bg-navy-900 text-ivory-50 border border-gold-500/35 p-6 sm:p-8 shadow-luxury flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-2 rounded-lg bg-navy-800 border border-gold-500/30 px-3 py-1 text-xs font-medium text-gold-300">
+                <span>In-Store Category</span>
+              </div>
+              <h3 class="font-serif text-3xl font-bold text-ivory-50">Mobile Accessories</h3>
+              <p class="text-ivory-100/80 text-sm sm:text-base leading-relaxed">
+                Everyday essentials to protect, charge, and connect your smartphone, chosen to fit popular phone models available at the counter.
+              </p>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-sm text-ivory-100/90">
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0"></span>
+                  <span>Chargers &amp; Data Cables</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0"></span>
+                  <span>Protective Cases &amp; Covers</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0"></span>
+                  <span>Screen Protectors &amp; Tempered Glass</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0"></span>
+                  <span>Earphones, Neckbands &amp; Audio</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pt-6 mt-6 border-t border-gold-500/20">
+              <button
+                type="button"
+                data-service-select="Product Inquiry"
+                class="book-service-btn inline-flex items-center justify-center rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-sm px-5 py-3 transition shadow-gold-glow"
+              >
+                Ask About Accessories on WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <!-- New Watches Card -->
+          <div class="rounded-2xl bg-white text-navy-900 border border-navy-900/15 p-6 sm:p-8 shadow-luxury flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-2 rounded-lg bg-ivory-100 border border-gold-500/40 px-3 py-1 text-xs font-semibold text-gold-600">
+                <span>In-Store Collection</span>
+              </div>
+              <h3 class="font-serif text-3xl font-bold text-navy-900">New Watches</h3>
+              <p class="text-navy-800/80 text-sm sm:text-base leading-relaxed">
+                Classic and contemporary timepieces suitable for daily wear, office use, and gifting. Visit TICK AND TOUCH in Buddheswar to inspect styles in person.
+              </p>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-sm text-navy-800/90">
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0"></span>
+                  <span>Classic Analog Watches</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0"></span>
+                  <span>Everyday &amp; Dress Designs</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0"></span>
+                  <span>Metal, Leather &amp; Strap Options</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0"></span>
+                  <span>Strap Sizing &amp; Fitting</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pt-6 mt-6 border-t border-navy-900/10">
+              <button
+                type="button"
+                data-service-select="Product Inquiry"
+                class="book-service-btn inline-flex items-center justify-center rounded-xl bg-navy-900 hover:bg-navy-800 text-ivory-50 font-semibold text-sm px-5 py-3 transition"
+              >
+                Inquire About New Watches
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. REPAIR BOOKING SECTION (WHATSAPP FORM) -->
+    <section id="booking" class="py-16 sm:py-20 bg-ivory-100">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-gold-600">WhatsApp Booking</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mt-1.5">
+            Book a Repair or Inquiry
+          </h2>
+          <p class="text-navy-800/80 text-base mt-3">
+            Fill in your details below to prepare a structured WhatsApp message directly to <strong class="text-navy-900">TICK AND TOUCH (8707678227)</strong>.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-navy-900/10 shadow-luxury p-6 sm:p-8 lg:p-10">
+          <form id="whatsapp-booking-form" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Customer Name -->
+              <div>
+                <label for="customer-name" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                  Customer Name <span class="text-gold-600">*</span>
+                </label>
+                <input
+                  id="customer-name"
+                  name="customerName"
+                  type="text"
+                  required
+                  placeholder="Enter your full name"
+                  class="w-full rounded-xl bg-ivory-50 border border-navy-900/20 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/25 px-4 py-3 text-base text-navy-900 placeholder:text-navy-800/45 outline-none transition"
+                />
+              </div>
+
+              <!-- Phone Number -->
+              <div>
+                <label for="customer-phone" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                  Phone Number <span class="text-gold-600">*</span>
+                </label>
+                <input
+                  id="customer-phone"
+                  name="customerPhone"
+                  type="tel"
+                  required
+                  placeholder="10-digit mobile number"
+                  class="w-full rounded-xl bg-ivory-50 border border-navy-900/20 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/25 px-4 py-3 text-base text-navy-900 placeholder:text-navy-800/45 outline-none transition"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Device / Service Type -->
+              <div>
+                <label for="service-type" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                  Device / Service Type <span class="text-gold-600">*</span>
+                </label>
+                <select
+                  id="service-type"
+                  name="serviceType"
+                  required
+                  class="w-full rounded-xl bg-ivory-50 border border-navy-900/20 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/25 px-4 py-3 text-base text-navy-900 outline-none transition"
+                >
+                  <option value="" disabled selected>Select service or inquiry</option>
+                  <option value="Mobile Repairing">Mobile Repairing</option>
+                  <option value="Watch Repairing">Watch Repairing</option>
+                  <option value="Laptop Repairing">Laptop Repairing</option>
+                  <option value="LCD Repairing">LCD Repairing</option>
+                  <option value="Home Theatre Repairing">Home Theatre Repairing</option>
+                  <option value="Product Inquiry">Product Inquiry</option>
+                </select>
+              </div>
+
+              <!-- Preferred Visit Window (Optional) -->
+              <div>
+                <label for="visit-window" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                  Preferred Visit Window <span class="text-xs font-normal text-navy-800/60">(Optional)</span>
+                </label>
+                <input
+                  id="visit-window"
+                  name="visitWindow"
+                  type="text"
+                  placeholder="e.g., Tomorrow morning or evening"
+                  class="w-full rounded-xl bg-ivory-50 border border-navy-900/20 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/25 px-4 py-3 text-base text-navy-900 placeholder:text-navy-800/45 outline-none transition"
+                />
+              </div>
+            </div>
+
+            <!-- Model / Issue Details -->
+            <div>
+              <label for="issue-details" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                Model / Issue Details <span class="text-gold-600">*</span>
+              </label>
+              <textarea
+                id="issue-details"
+                name="issueDetails"
+                rows="4"
+                required
+                placeholder="Share your device/watch/LCD/home theatre brand or model and describe the issue or product you are looking for..."
+                class="w-full rounded-xl bg-ivory-50 border border-navy-900/20 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/25 px-4 py-3 text-base text-navy-900 placeholder:text-navy-800/45 outline-none transition"
+              ></textarea>
+            </div>
+
+            <!-- Form Feedback / Status Box -->
+            <div id="form-status" class="hidden rounded-xl p-4 text-sm border" role="status" aria-live="polite"></div>
+
+            <!-- Submit Button -->
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p class="text-xs text-navy-800/70">
+                Opens WhatsApp chat with <strong class="text-navy-900">+91 8707678227</strong> using your entered details.
+              </p>
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 active:scale-[0.99] text-ivory-50 font-semibold text-base px-7 py-3.5 transition shadow-luxury shrink-0"
+              >
+                <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                <span>Send Booking on WhatsApp</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Visible WhatsApp Link & Message Preview (Helpful if Popups Are Blocked) -->
+          <div id="whatsapp-fallback-box" class="hidden mt-6 pt-6 border-t border-navy-900/10 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-semibold uppercase tracking-wider text-gold-600">Prepared WhatsApp Message</span>
+              <a
+                id="whatsapp-direct-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-xs sm:text-sm px-4 py-2 transition"
+              >
+                <span>Open WhatsApp Chat</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <pre id="whatsapp-message-preview" class="rounded-xl bg-ivory-100 border border-navy-900/15 p-4 text-xs sm:text-sm text-navy-900 whitespace-pre-wrap font-sans"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ABOUT SECTION -->
+    <section id="about" class="py-16 sm:py-20 bg-ivory-200/70 border-y border-navy-900/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-gold-600">About TICK AND TOUCH</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 leading-tight">
+              A Local Destination for Repairs, Accessories &amp; Timepieces
+            </h2>
+            <p class="text-navy-800/85 text-base sm:text-lg leading-relaxed">
+              Located on <strong class="font-semibold text-navy-900">Mohan Road, Buddheswar, Lucknow</strong>, TICK AND TOUCH serves individuals and families looking for straightforward, honest assistance with daily electronics and watches.
+            </p>
+            <p class="text-navy-800/80 text-base leading-relaxed">
+              Whether you need a smartphone screen or battery checked, a wristwatch serviced or fitted, a laptop or LCD display examined, a home theatre speaker issue addressed, or a new watch or mobile accessory from our counter, we focus on clear communication and careful handling.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-navy-900 text-ivory-50 border border-gold-500/35 p-6 sm:p-8 shadow-luxury space-y-4">
+              <h3 class="font-serif text-2xl font-bold text-gold-400">What You Can Expect</h3>
+              <ul class="space-y-3.5 text-sm sm:text-base text-ivory-100/90">
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-gold-400 mt-2 shrink-0"></span>
+                  <span>Direct communication on phone and WhatsApp at <strong>8707678227</strong>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-gold-400 mt-2 shrink-0"></span>
+                  <span>Multi-category repair support under one roof in Buddheswar, Lucknow.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-gold-400 mt-2 shrink-0"></span>
+                  <span>In-store mobile accessories and new watches available to view and pick up.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT & LOCATION SECTION -->
+    <section id="contact" class="py-16 sm:py-20 bg-ivory-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-gold-600">Visit or Reach Out</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mt-1.5">
+            Contact &amp; Location
+          </h2>
+          <p class="text-navy-800/80 text-base sm:text-lg mt-3">
+            Find TICK AND TOUCH on Mohan Road in Buddheswar, Lucknow, or connect directly by phone or WhatsApp.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Address & Google Maps -->
+          <div class="rounded-2xl bg-white border border-navy-900/10 p-6 sm:p-7 shadow-luxury flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-gold-600">Store Address</p>
+              <h3 class="font-serif text-2xl font-bold text-navy-900 mt-2">Mohan Road, Buddheswar</h3>
+              <p class="text-navy-800/80 text-sm sm:text-base mt-2">
+                Mohan Road, Buddheswar, Lucknow, Uttar Pradesh
+              </p>
+            </div>
+            <div class="pt-6 mt-6 border-t border-navy-900/10">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Mohan+Road,+Buddheswar,+Lucknow"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-navy-900 hover:bg-navy-800 text-ivory-50 font-semibold text-sm px-4 py-3 transition"
+              >
+                <span>Get Google Maps Directions</span>
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Click-to-Call -->
+          <div class="rounded-2xl bg-white border border-navy-900/10 p-6 sm:p-7 shadow-luxury flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-gold-600">Direct Phone</p>
+              <h3 class="font-serif text-2xl font-bold text-navy-900 mt-2">8707678227</h3>
+              <p class="text-navy-800/80 text-sm sm:text-base mt-2">
+                Tap below to call TICK AND TOUCH directly from your phone.
+              </p>
+            </div>
+            <div class="pt-6 mt-6 border-t border-navy-900/10">
+              <a
+                href="tel:+918707678227"
+                class="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-sm px-4 py-3 transition shadow-gold-glow"
+              >
+                <span>Call 8707678227</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="rounded-2xl bg-navy-900 text-ivory-50 border border-gold-500/35 p-6 sm:p-7 shadow-luxury flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-gold-400">WhatsApp Desk</p>
+              <h3 class="font-serif text-2xl font-bold text-ivory-50 mt-2">Chat on WhatsApp</h3>
+              <p class="text-ivory-100/80 text-sm sm:text-base mt-2">
+                Message 8707678227 for repair bookings, accessory inquiries, or new watch details.
+              </p>
+            </div>
+            <div class="pt-6 mt-6 border-t border-gold-500/20">
+              <a
+                href="https://wa.me/918707678227?text=Hello%20TICK%20AND%20TOUCH%2C%20I%20need%20assistance%20regarding%20a%20service%20or%20product."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-sm px-4 py-3 transition shadow-gold-glow"
+              >
+                <span>Message on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-ivory-100/80 border-t border-gold-500/20 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <p class="font-serif text-xl font-bold tracking-wider text-ivory-50">TICK AND TOUCH</p>
+        <p class="text-xs sm:text-sm text-ivory-100/65 mt-1">
+          Mohan Road, Buddheswar, Lucknow &bull; Phone/WhatsApp: <a href="tel:+918707678227" class="text-gold-400 hover:underline">8707678227</a>
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-4 text-xs sm:text-sm">
+        <a href="#services" class="hover:text-gold-400 transition">Services</a>
+        <a href="#products" class="hover:text-gold-400 transition">Products</a>
+        <a href="#booking" class="hover:text-gold-400 transition">Booking</a>
+        <a href="#contact" class="hover:text-gold-400 transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Action Bar (Android / Touch Friendly) -->
+  <div class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-navy-900/95 backdrop-blur-md border-t border-gold-500/30 px-3 py-2.5 flex items-center gap-2.5">
+    <a
+      href="tel:+918707678227"
+      class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-navy-800 border border-gold-500/40 text-ivory-50 font-semibold text-sm py-3"
+    >
+      <svg class="w-4 h-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+      <span>Call</span>
+    </a>
+    <a
+      href="#booking"
+      class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-gold-500 text-navy-950 font-semibold text-sm py-3 shadow-gold-glow"
+    >
+      <span>Book WhatsApp</span>
+    </a>
+  </div>
+  <!-- Spacer for mobile bottom bar -->
+  <div class="h-16 sm:hidden" aria-hidden="true"></div>
+
+  <!-- Standalone Client-Side Script -->
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = '918707678227';
+
+      // Mobile Navigation Drawer Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      const openIcon = document.getElementById('menu-open-icon');
+      const closeIcon = document.getElementById('menu-close-icon');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setDrawerState(isOpen) {
+        if (!mobileDrawer || !menuBtn) return;
+        mobileDrawer.classList.toggle('hidden', !isOpen);
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        if (openIcon && closeIcon) {
+          openIcon.classList.toggle('hidden', isOpen);
+          closeIcon.classList.toggle('hidden', !isOpen);
+        }
+      }
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', function () {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          setDrawerState(!expanded);
+        });
+      }
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setDrawerState(false);
+        });
+      });
+
+      // Pre-select Service or Inquiry type from card buttons and scroll to form
+      const serviceSelect = document.getElementById('service-type');
+      const customerNameInput = document.getElementById('customer-name');
+      const serviceButtons = document.querySelectorAll('.book-service-btn');
+
+      serviceButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const chosenService = btn.getAttribute('data-service-select');
+          if (serviceSelect && chosenService) {
+            serviceSelect.value = chosenService;
+          }
+          const bookingSection = document.getElementById('booking');
+          if (bookingSection) {
+            bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          setTimeout(function () {
+            if (customerNameInput) {
+              customerNameInput.focus({ preventScroll: true });
+            }
+          }, 450);
+        });
+      });
+
+      // WhatsApp Repair Booking Form Handler
+      const bookingForm = document.getElementById('whatsapp-booking-form');
+      const formStatus = document.getElementById('form-status');
+      const fallbackBox = document.getElementById('whatsapp-fallback-box');
+      const directLink = document.getElementById('whatsapp-direct-link');
+      const messagePreview = document.getElementById('whatsapp-message-preview');
+
+      function showStatus(message, isError) {
+        if (!formStatus) return;
+        formStatus.textContent = message;
+        formStatus.classList.remove('hidden');
+        if (isError) {
+          formStatus.className = 'rounded-xl p-4 text-sm border bg-red-50 text-red-900 border-red-200';
+        } else {
+          formStatus.className = 'rounded-xl p-4 text-sm border bg-ivory-100 text-navy-900 border-gold-500/50';
+        }
+      }
+
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          try {
+            const nameVal = (document.getElementById('customer-name')?.value || '').trim();
+            const phoneVal = (document.getElementById('customer-phone')?.value || '').trim();
+            const serviceVal = (document.getElementById('service-type')?.value || '').trim();
+            const visitVal = (document.getElementById('visit-window')?.value || '').trim();
+            const issueVal = (document.getElementById('issue-details')?.value || '').trim();
+
+            if (!nameVal) {
+              showStatus('Please enter your name before sending.', true);
+              document.getElementById('customer-name')?.focus();
+              return;
+            }
+
+            if (!phoneVal) {
+              showStatus('Please enter your phone number so we can contact you.', true);
+              document.getElementById('customer-phone')?.focus();
+              return;
+            }
+
+            if (!serviceVal) {
+              showStatus('Please select a device/service type or product inquiry.', true);
+              document.getElementById('service-type')?.focus();
+              return;
+            }
+
+            if (!issueVal) {
+              showStatus('Please enter your model and issue or inquiry details.', true);
+              document.getElementById('issue-details')?.focus();
+              return;
+            }
+
+            const lines = [
+              'Hello TICK AND TOUCH (Mohan Road, Buddheswar, Lucknow),',
+              'I would like to submit a booking / inquiry:',
+              '',
+              'Name: ' + nameVal,
+              'Phone: ' + phoneVal,
+              'Service / Type: ' + serviceVal,
+              'Model / Issue Details: ' + issueVal
+            ];
+
+            if (visitVal) {
+              lines.push('Preferred Visit Window: ' + visitVal);
+            }
+
+            const formattedMessage = lines.join('\n');
+            const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(formattedMessage);
+
+            if (messagePreview && directLink && fallbackBox) {
+              messagePreview.textContent = formattedMessage;
+              directLink.setAttribute('href', waUrl);
+              fallbackBox.classList.remove('hidden');
+            }
+
+            showStatus(
+              'WhatsApp message ready. If WhatsApp did not open automatically, click "Open WhatsApp Chat" below.',
+              false
+            );
+
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+          } catch (err) {
+            showStatus('Unable to launch WhatsApp automatically. Please use the direct WhatsApp or phone link in Contact.', true);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+```
